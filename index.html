@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ember Roasters | Specialty Coffee Roastery - Portland, Oregon</title>
+  <meta name="description" content="Ember Roasters is a specialty third-wave coffee roastery in Portland, Oregon. Small-batch, single-origin, roasted with intention.">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Ember Roasters | Specialty Coffee - Portland, OR">
+  <meta property="og:description" content="Small-batch, single-origin coffee roasted in Portland. From farm to cup, every bean tells a story.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/hero.jpg">
+
+  <!-- JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Ember Roasters",
+    "description": "Specialty third-wave coffee roastery in Portland, Oregon",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "742 SE Hawthorne Blvd",
+      "addressLocality": "Portland",
+      "addressRegion": "OR",
+      "postalCode": "97214"
+    },
+    "telephone": "+1 (503) 847-2918",
+    "email": "hello@emberroasters.com"
+  }
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            charcoal: '#1C1917',
+            cream: '#FAF7F2',
+            ember: '#C2410C',
+            sage: '#6B7F6B',
+            warmgray: '#A8A29E',
+          },
+          fontFamily: {
+            display: ['"DM Serif Display"', 'serif'],
+            headline: ['"Playfair Display"', 'serif'],
+            mono: ['"Space Mono"', 'monospace'],
+            body: ['Satoshi', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- GSAP -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+
+  <!-- Satoshi Font -->
+  <style>
+    @font-face {
+      font-family: 'Satoshi';
+      src: url('https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap');
+    }
+    @import url('https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap');
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: auto; }
+    body {
+      font-family: 'Satoshi', system-ui, sans-serif;
+      background: #FAF7F2;
+      color: #1C1917;
+      overflow-x: hidden;
+    }
+
+    /* Curtain reveal */
+    .curtain-left, .curtain-right {
+      will-change: transform;
+    }
+
+    /* Horizontal scroll container */
+    .horizontal-track {
+      display: flex;
+      flex-wrap: nowrap;
+      width: 400%;
+    }
+    .horizontal-panel {
+      width: 25%;
+      flex-shrink: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Accordion slider */
+    .accordion-strip {
+      flex: 1;
+      transition: flex 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+    }
+    .accordion-strip:hover {
+      flex: 4;
+    }
+    .accordion-strip .strip-content {
+      opacity: 0;
+      transition: opacity 0.4s ease 0.2s;
+    }
+    .accordion-strip:hover .strip-content {
+      opacity: 1;
+    }
+
+    /* Flavor wheel */
+    .flavor-tag {
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .flavor-tag:hover {
+      transform: scale(1.08) translateY(-2px);
+    }
+
+    /* Marquee */
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      animation: marquee 40s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-direction: reverse;
+    }
+
+    /* Text scramble */
+    .scramble-char {
+      display: inline-block;
+      transition: all 0.1s;
+    }
+
+    /* Mesh gradient */
+    @keyframes meshMove {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    .mesh-gradient {
+      background: linear-gradient(-45deg, #C2410C, #B45309, #78350F, #92400E, #DC2626, #7C2D12);
+      background-size: 600% 600%;
+      animation: meshMove 10s ease infinite;
+    }
+
+    /* Magnetic button */
+    .magnetic-btn {
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* SVG draw */
+    .draw-line {
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+    }
+
+    /* Pinned video overlay text */
+    .roast-text {
+      will-change: opacity;
+    }
+
+    /* Brewing tab */
+    .brew-tab {
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .brew-tab.active {
+      background: #1C1917;
+      color: #FAF7F2;
+    }
+
+    /* Parallax layers */
+    .parallax-layer {
+      will-change: transform;
+    }
+
+    /* Scroll pulse horizontal */
+    @keyframes scrollPulse {
+      0%, 100% { transform: translateX(-100%); }
+      50% { transform: translateX(200%); }
+    }
+
+    /* Nav pill bg fallback */
+    #nav-pill {
+      background: rgba(250, 247, 242, 0.06);
+    }
+
+    /* Tactile feedback */
+    button:active, a:active {
+      transform: scale(0.98) translateY(1px);
+    }
+
+    /* Responsive overrides */
+    @media (max-width: 768px) {
+      .horizontal-track {
+        width: 100%;
+        flex-direction: column;
+      }
+      .horizontal-panel {
+        width: 100%;
+        height: auto;
+        min-height: 80vh;
+      }
+      #accordion-container {
+        flex-direction: column;
+        height: auto;
+        gap: 8px;
+      }
+      .accordion-strip {
+        flex: none !important;
+        height: auto;
+        min-height: 160px;
+        padding-bottom: 16px;
+      }
+      .accordion-strip .strip-content {
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================ -->
+  <!-- NAV - Floating pill + split layout -->
+  <!-- ============================================ -->
+  <nav class="fixed top-0 left-0 w-full z-50" id="nav">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-10 pt-5 flex items-center justify-between">
+      <!-- Logo: stacked monospace -->
+      <a href="#hero" class="group flex flex-col leading-none" id="nav-logo">
+        <span class="text-cream font-mono text-[11px] tracking-[0.4em] uppercase opacity-60 group-hover:opacity-100 transition-opacity">Portland</span>
+        <span class="text-cream font-headline text-xl md:text-2xl italic tracking-tight -mt-0.5">Ember</span>
+      </a>
+
+      <!-- Center: floating pill nav -->
+      <div class="hidden md:flex items-center gap-1 bg-cream/8 backdrop-blur-md border border-cream/10 rounded-full px-2 py-1.5" id="nav-pill">
+        <a href="#origin" class="nav-link text-cream/70 text-[11px] font-mono tracking-[0.15em] uppercase px-4 py-1.5 rounded-full hover:bg-cream/10 hover:text-cream transition-all">Origin</a>
+        <a href="#roast" class="nav-link text-cream/70 text-[11px] font-mono tracking-[0.15em] uppercase px-4 py-1.5 rounded-full hover:bg-cream/10 hover:text-cream transition-all">Roast</a>
+        <a href="#brewing" class="nav-link text-cream/70 text-[11px] font-mono tracking-[0.15em] uppercase px-4 py-1.5 rounded-full hover:bg-cream/10 hover:text-cream transition-all">Brew</a>
+        <a href="#collection" class="nav-link text-cream/70 text-[11px] font-mono tracking-[0.15em] uppercase px-4 py-1.5 rounded-full hover:bg-cream/10 hover:text-cream transition-all">Coffee</a>
+        <a href="#portland" class="nav-link text-cream/70 text-[11px] font-mono tracking-[0.15em] uppercase px-4 py-1.5 rounded-full hover:bg-cream/10 hover:text-cream transition-all">Visit</a>
+      </div>
+
+      <!-- Right: CTA button -->
+      <a href="#subscribe" class="hidden md:inline-flex items-center gap-2 text-charcoal bg-cream text-[11px] font-mono tracking-[0.15em] uppercase px-5 py-2 rounded-full hover:bg-ember hover:text-cream transition-all magnetic-btn">
+        <span class="w-1.5 h-1.5 rounded-full bg-ember group-hover:bg-cream inline-block"></span>
+        Subscribe
+      </a>
+
+      <!-- Mobile toggle -->
+      <button id="menu-toggle" class="md:hidden text-cream" aria-label="Menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <line x1="4" y1="7" x2="20" y2="7"/>
+          <line x1="8" y1="12" x2="20" y2="12"/>
+          <line x1="4" y1="17" x2="16" y2="17"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="fixed inset-0 bg-charcoal z-40 flex flex-col items-center justify-center gap-6 opacity-0 pointer-events-none transition-opacity duration-300">
+    <a href="#origin" class="text-cream text-lg font-mono tracking-[0.2em] uppercase mobile-nav-link">Origin</a>
+    <a href="#roast" class="text-cream text-lg font-mono tracking-[0.2em] uppercase mobile-nav-link">Roast</a>
+    <a href="#brewing" class="text-cream text-lg font-mono tracking-[0.2em] uppercase mobile-nav-link">Brew</a>
+    <a href="#collection" class="text-cream text-lg font-mono tracking-[0.2em] uppercase mobile-nav-link">Coffee</a>
+    <a href="#portland" class="text-cream text-lg font-mono tracking-[0.2em] uppercase mobile-nav-link">Visit</a>
+    <a href="#subscribe" class="text-cream text-lg font-mono tracking-[0.2em] uppercase mobile-nav-link">Subscribe</a>
+    <button id="menu-close" class="absolute top-6 right-6 text-cream" aria-label="Close menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <line x1="6" y1="6" x2="18" y2="18"/>
+        <line x1="6" y1="18" x2="18" y2="6"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- SECTION 1: HERO - Pinned Curtain Reveal -->
+  <!-- ============================================ -->
+  <section id="hero" class="relative" style="height: 200vh;">
+    <div class="sticky top-0 h-[100dvh] overflow-hidden" id="hero-sticky">
+      <!-- Revealed background: Coffee beans closeup -->
+      <div class="absolute inset-0 z-0">
+        <img src="images/origin-roast.jpg" alt="Closeup of roasted coffee beans with warm amber light" class="w-full h-full object-cover" loading="eager">
+        <div class="absolute inset-0 bg-charcoal/40"></div>
+        <!-- Revealed text: offset left, large italic serif -->
+        <div class="absolute inset-0 flex items-center z-10 px-8 md:px-20">
+          <div class="max-w-[600px]">
+            <p class="font-mono text-cream/50 text-[11px] tracking-[0.4em] uppercase mb-6">Est. 2018 / Portland, OR</p>
+            <p class="font-headline italic text-cream text-4xl md:text-6xl lg:text-7xl leading-[1.05] tracking-tight">The bean<br>remembers<br>everything.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Curtain panels -->
+      <div class="relative z-10 h-full flex">
+        <!-- Left curtain: Oversized typography, bottom-aligned -->
+        <div class="curtain-left w-1/2 h-full bg-charcoal relative overflow-hidden">
+          <div class="absolute bottom-16 md:bottom-24 left-8 md:left-16 right-6 md:right-10">
+            <p class="font-mono text-ember text-[10px] md:text-[11px] tracking-[0.5em] uppercase mb-5">Specialty Roastery</p>
+            <h1 class="font-headline text-cream text-5xl md:text-7xl lg:text-[6.5rem] leading-[0.88] tracking-tight">
+              Ember
+            </h1>
+            <div class="flex items-baseline gap-4 mt-2">
+              <span class="font-headline italic text-cream/40 text-2xl md:text-4xl lg:text-5xl tracking-tight">Roasters</span>
+              <span class="w-16 h-px bg-ember inline-block"></span>
+            </div>
+            <p class="text-warmgray/70 mt-8 text-sm md:text-base leading-relaxed max-w-[35ch] font-body">
+              Small-batch, single-origin. Every roast a conversation between origin and craft.
+            </p>
+          </div>
+          <!-- Corner detail -->
+          <div class="absolute top-8 left-8 md:top-12 md:left-16">
+            <span class="font-mono text-cream/20 text-[10px] tracking-[0.3em]">45.5152° N</span>
+          </div>
+        </div>
+
+        <!-- Right curtain: Hero image with bottom tag -->
+        <div class="curtain-right w-1/2 h-full relative">
+          <img src="images/hero.jpg" alt="Artisan hands cupping fresh coffee cherries in warm golden light" class="absolute inset-0 w-full h-full object-cover" loading="eager">
+          <div class="absolute inset-0 bg-gradient-to-l from-transparent via-transparent to-charcoal/30"></div>
+          <!-- Rotated side text -->
+          <div class="hidden md:block absolute right-6 top-1/2 -translate-y-1/2 -rotate-90 origin-center">
+            <span class="font-mono text-cream/30 text-[10px] tracking-[0.5em] uppercase whitespace-nowrap">Farm to Cup Since 2018</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll indicator: bottom-right -->
+      <div class="absolute bottom-8 right-8 md:right-16 z-20 flex items-center gap-3">
+        <span class="text-cream/40 text-[10px] font-mono tracking-[0.3em] uppercase">Scroll</span>
+        <div class="w-8 h-px bg-cream/30 relative overflow-hidden">
+          <div class="h-full w-1/2 bg-cream absolute" style="animation: scrollPulse 1.5s ease-in-out infinite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- SECTION 2: ORIGIN JOURNEY - Horizontal Scroll -->
+  <!-- ============================================ -->
+  <section id="origin" class="relative bg-charcoal">
+    <div class="horizontal-wrapper overflow-hidden" id="horizontal-wrapper" style="height: 100vh;">
+      <div class="horizontal-track" id="horizontal-track">
+        <!-- Panel 1: Farm -->
+        <div class="horizontal-panel bg-charcoal">
+          <div class="absolute inset-0">
+            <img src="images/origin-farm.jpg" alt="Ethiopian coffee farm at sunrise, rolling green hills" class="w-full h-full object-cover opacity-40" loading="lazy">
+          </div>
+          <div class="relative z-10 text-center px-6 max-w-lg">
+            <span class="text-ember text-sm tracking-[0.3em] uppercase font-medium">01 / Origin</span>
+            <h2 class="font-display text-cream text-4xl md:text-6xl mt-4 tracking-tighter">The Farm</h2>
+            <p class="text-warmgray mt-4 text-base leading-relaxed max-w-[50ch] mx-auto">
+              We source from 47 farms across Ethiopia, Colombia, and Guatemala. Each relationship built over years of trust, fair pricing, and shared obsession with quality.
+            </p>
+          </div>
+          <!-- SVG connecting line -->
+          <svg class="absolute right-0 top-1/2 -translate-y-1/2 w-32 h-2 hidden md:block" viewBox="0 0 128 2">
+            <line x1="0" y1="1" x2="128" y2="1" stroke="#C2410C" stroke-width="2" class="draw-line origin-line"/>
+          </svg>
+        </div>
+
+        <!-- Panel 2: Import -->
+        <div class="horizontal-panel bg-charcoal">
+          <div class="absolute inset-0">
+            <img src="images/origin-import.jpg" alt="Burlap coffee bags on shipping dock in morning fog" class="w-full h-full object-cover opacity-40" loading="lazy">
+          </div>
+          <div class="relative z-10 text-center px-6 max-w-lg">
+            <span class="text-ember text-sm tracking-[0.3em] uppercase font-medium">02 / Transit</span>
+            <h2 class="font-display text-cream text-4xl md:text-6xl mt-4 tracking-tighter">The Import</h2>
+            <p class="text-warmgray mt-4 text-base leading-relaxed max-w-[50ch] mx-auto">
+              Green beans travel in grain-pro lined bags, protected from moisture and temperature swings. From port to our roastery in under 6 weeks.
+            </p>
+          </div>
+          <svg class="absolute right-0 top-1/2 -translate-y-1/2 w-32 h-2 hidden md:block" viewBox="0 0 128 2">
+            <line x1="0" y1="1" x2="128" y2="1" stroke="#C2410C" stroke-width="2" class="draw-line origin-line"/>
+          </svg>
+        </div>
+
+        <!-- Panel 3: Roast -->
+        <div class="horizontal-panel bg-charcoal">
+          <div class="absolute inset-0">
+            <img src="images/origin-roast.jpg" alt="Coffee beans in copper roasting drum with warm amber light" class="w-full h-full object-cover opacity-40" loading="lazy">
+          </div>
+          <div class="relative z-10 text-center px-6 max-w-lg">
+            <span class="text-ember text-sm tracking-[0.3em] uppercase font-medium">03 / Transform</span>
+            <h2 class="font-display text-cream text-4xl md:text-6xl mt-4 tracking-tighter">The Roast</h2>
+            <p class="text-warmgray mt-4 text-base leading-relaxed max-w-[50ch] mx-auto">
+              Our Loring S35 roasts each batch to precise temperature profiles developed over hundreds of iterations. We roast 5 days a week, never more than 72 hours before shipping.
+            </p>
+          </div>
+          <svg class="absolute right-0 top-1/2 -translate-y-1/2 w-32 h-2 hidden md:block" viewBox="0 0 128 2">
+            <line x1="0" y1="1" x2="128" y2="1" stroke="#C2410C" stroke-width="2" class="draw-line origin-line"/>
+          </svg>
+        </div>
+
+        <!-- Panel 4: Brew -->
+        <div class="horizontal-panel bg-charcoal">
+          <div class="absolute inset-0">
+            <img src="images/origin-brew.jpg" alt="Pour over coffee brewing with steam rising" class="w-full h-full object-cover opacity-40" loading="lazy">
+          </div>
+          <div class="relative z-10 text-center px-6 max-w-lg">
+            <span class="text-ember text-sm tracking-[0.3em] uppercase font-medium">04 / Ritual</span>
+            <h2 class="font-display text-cream text-4xl md:text-6xl mt-4 tracking-tighter">The Brew</h2>
+            <p class="text-warmgray mt-4 text-base leading-relaxed max-w-[50ch] mx-auto">
+              The final act is yours. Whether pour-over at dawn or espresso on the run, our roast profiles are designed to sing across every brewing method.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- SECTION 5: THE ROAST - Pinned Video -->
+  <!-- ============================================ -->
+  <section id="roast" class="relative">
+    <div class="roast-pin-wrapper" id="roast-pin-wrapper" style="height: 300vh;">
+      <div class="sticky top-0 h-screen overflow-hidden" id="roast-sticky">
+        <!-- Video background -->
+        <video autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover" style="will-change: auto;">
+          <source src="videos/roast-video.mp4" type="video/mp4">
+        </video>
+        <div class="absolute inset-0 bg-charcoal/60" id="roast-overlay"></div>
+
+        <!-- Thermometer - left side -->
+        <div class="absolute left-6 md:left-10 top-1/2 -translate-y-1/2 z-20 hidden md:flex flex-col items-center gap-2" id="thermometer">
+          <span class="text-cream/60 text-xs tracking-wider uppercase" id="thermo-temp">356°F</span>
+          <div class="relative w-3 h-48 rounded-full bg-cream/10 border border-cream/15 overflow-hidden">
+            <div class="absolute bottom-0 left-0 right-0 rounded-full transition-all duration-300" id="thermo-fill" style="height: 20%; background: linear-gradient(to top, #F59E0B, #F59E0B);"></div>
+          </div>
+          <div class="w-5 h-5 rounded-full bg-ember border-2 border-cream/20"></div>
+        </div>
+
+        <!-- Scroll-controlled text overlays -->
+        <div class="relative z-10 h-full flex items-center justify-center">
+          <div class="text-center px-6">
+            <!-- Light roast text -->
+            <div class="roast-text absolute inset-0 flex items-center justify-center" id="roast-light">
+              <div class="text-center">
+                <span class="text-amber-300 text-sm tracking-[0.3em] uppercase font-medium">356&deg;F - 401&deg;F</span>
+                <h2 class="font-display text-cream text-5xl md:text-7xl mt-4 tracking-tighter">Light Roast</h2>
+                <p class="text-cream/60 mt-4 text-base max-w-[45ch] mx-auto leading-relaxed">Origin-forward. Bright acidity, floral aromatics, tea-like body. The truest expression of the bean's terroir.</p>
+              </div>
+            </div>
+
+            <!-- Medium roast text -->
+            <div class="roast-text absolute inset-0 flex items-center justify-center opacity-0" id="roast-medium">
+              <div class="text-center">
+                <span class="text-orange-400 text-sm tracking-[0.3em] uppercase font-medium">410&deg;F - 428&deg;F</span>
+                <h2 class="font-display text-cream text-5xl md:text-7xl mt-4 tracking-tighter">Medium Roast</h2>
+                <p class="text-cream/60 mt-4 text-base max-w-[45ch] mx-auto leading-relaxed">Balance point. Sweetness peaks, caramel and chocolate emerge, acidity rounds out. Where most of our coffees live.</p>
+              </div>
+            </div>
+
+            <!-- Dark roast text -->
+            <div class="roast-text absolute inset-0 flex items-center justify-center opacity-0" id="roast-dark">
+              <div class="text-center">
+                <span class="text-red-400 text-sm tracking-[0.3em] uppercase font-medium">437&deg;F - 464&deg;F</span>
+                <h2 class="font-display text-cream text-5xl md:text-7xl mt-4 tracking-tighter">Dark Roast</h2>
+                <p class="text-cream/60 mt-4 text-base max-w-[45ch] mx-auto leading-relaxed">Roast-forward. Smoky, bittersweet, full-bodied. The flavors of the roasting process itself take center stage.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- SECTION 7: BREWING GUIDES - Interactive Tabs -->
+  <!-- ============================================ -->
+  <section id="brewing" class="py-24 md:py-32 bg-cream">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+      <div class="max-w-2xl">
+        <span class="text-ember text-sm tracking-[0.3em] uppercase font-medium">Brewing Guides</span>
+        <h2 class="font-display text-charcoal text-3xl md:text-5xl mt-3 tracking-tighter">Brew it right.</h2>
+        <p class="text-charcoal/60 mt-4 text-base leading-relaxed max-w-[50ch]">
+          Every method brings out something different. Pick your weapon.
+        </p>
+      </div>
+
+      <!-- Tabs -->
+      <div class="flex flex-wrap gap-3 mt-10" id="brew-tabs">
+        <button class="brew-tab active px-5 py-2.5 rounded-full text-sm font-medium border border-charcoal/20" data-tab="pourover">Pour Over</button>
+        <button class="brew-tab px-5 py-2.5 rounded-full text-sm font-medium border border-charcoal/20 text-charcoal/60" data-tab="frenchpress">French Press</button>
+        <button class="brew-tab px-5 py-2.5 rounded-full text-sm font-medium border border-charcoal/20 text-charcoal/60" data-tab="espresso">Espresso</button>
+        <button class="brew-tab px-5 py-2.5 rounded-full text-sm font-medium border border-charcoal/20 text-charcoal/60" data-tab="coldbrew">Cold Brew</button>
+      </div>
+
+      <!-- Tab panels -->
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-start">
+        <!-- SVG illustration side -->
+        <div class="relative aspect-square max-w-md" id="brew-illustration">
+          <!-- Pour Over SVG -->
+          <svg id="svg-pourover" viewBox="0 0 300 300" class="w-full h-full brew-svg" fill="none" stroke="#1C1917" stroke-width="1.5">
+            <!-- Chemex body -->
+            <path d="M150 40 L190 130 L170 150 L190 170 L180 280 L120 280 L110 170 L130 150 L110 130 Z" class="draw-line brew-line" stroke-linecap="round"/>
+            <!-- Filter cone -->
+            <path d="M120 80 L150 40 L180 80" class="draw-line brew-line" stroke-dasharray="200" stroke-dashoffset="200"/>
+            <!-- Water stream -->
+            <line x1="150" y1="10" x2="150" y2="40" class="draw-line brew-line" stroke="#C2410C" stroke-dasharray="40" stroke-dashoffset="40"/>
+            <!-- Steam lines -->
+            <path d="M140 10 Q145 0 150 10" class="draw-line brew-line" stroke="#A8A29E" stroke-dasharray="30" stroke-dashoffset="30"/>
+            <path d="M155 5 Q160 -5 165 5" class="draw-line brew-line" stroke="#A8A29E" stroke-dasharray="30" stroke-dashoffset="30"/>
+            <!-- Tie -->
+            <ellipse cx="150" cy="150" rx="20" ry="5" class="draw-line brew-line" stroke-dasharray="80" stroke-dashoffset="80"/>
+          </svg>
+
+          <!-- French Press SVG -->
+          <svg id="svg-frenchpress" viewBox="0 0 300 300" class="w-full h-full brew-svg hidden" fill="none" stroke="#1C1917" stroke-width="1.5">
+            <!-- Body -->
+            <rect x="100" y="60" width="100" height="200" rx="8" class="draw-line brew-line"/>
+            <!-- Plunger handle -->
+            <line x1="150" y1="20" x2="150" y2="60" class="draw-line brew-line"/>
+            <line x1="130" y1="20" x2="170" y2="20" class="draw-line brew-line"/>
+            <!-- Plunger plate -->
+            <line x1="108" y1="120" x2="192" y2="120" class="draw-line brew-line" stroke="#C2410C"/>
+            <!-- Handle -->
+            <path d="M200 100 Q230 100 230 150 Q230 200 200 200" class="draw-line brew-line"/>
+            <!-- Coffee level -->
+            <rect x="108" y="180" width="84" height="72" rx="4" class="draw-line brew-line" stroke="#92400E" fill="#92400E" fill-opacity="0.1"/>
+            <!-- Spout -->
+            <path d="M100 80 L85 80 L85 90" class="draw-line brew-line"/>
+          </svg>
+
+          <!-- Espresso SVG -->
+          <svg id="svg-espresso" viewBox="0 0 300 300" class="w-full h-full brew-svg hidden" fill="none" stroke="#1C1917" stroke-width="1.5">
+            <!-- Machine body -->
+            <rect x="80" y="40" width="140" height="160" rx="12" class="draw-line brew-line"/>
+            <!-- Group head -->
+            <rect x="125" y="200" width="50" height="30" rx="4" class="draw-line brew-line"/>
+            <!-- Portafilter -->
+            <path d="M110 230 L125 230 L125 210 L175 210 L175 230 L190 230" class="draw-line brew-line" stroke="#C2410C"/>
+            <path d="M110 230 Q100 240 110 250 L190 250 Q200 240 190 230" class="draw-line brew-line" stroke="#C2410C"/>
+            <!-- Cup -->
+            <path d="M125 270 L130 290 L170 290 L175 270" class="draw-line brew-line"/>
+            <!-- Drip -->
+            <line x1="150" y1="250" x2="150" y2="270" class="draw-line brew-line" stroke="#92400E" stroke-dasharray="4 4"/>
+            <!-- Gauge -->
+            <circle cx="150" cy="100" r="25" class="draw-line brew-line"/>
+            <line x1="150" y1="100" x2="165" y2="85" class="draw-line brew-line" stroke="#C2410C"/>
+            <!-- Steam wand -->
+            <path d="M210 120 L230 120 L230 200 L225 210" class="draw-line brew-line"/>
+          </svg>
+
+          <!-- Cold Brew SVG -->
+          <svg id="svg-coldbrew" viewBox="0 0 300 300" class="w-full h-full brew-svg hidden" fill="none" stroke="#1C1917" stroke-width="1.5">
+            <!-- Mason jar -->
+            <rect x="100" y="60" width="100" height="200" rx="4" class="draw-line brew-line"/>
+            <!-- Jar mouth -->
+            <rect x="95" y="50" width="110" height="15" rx="2" class="draw-line brew-line"/>
+            <!-- Lid -->
+            <rect x="100" y="40" width="100" height="15" rx="6" class="draw-line brew-line"/>
+            <!-- Coffee grounds floating -->
+            <circle cx="130" cy="120" r="3" class="draw-line brew-line" stroke="#92400E"/>
+            <circle cx="160" cy="140" r="2" class="draw-line brew-line" stroke="#92400E"/>
+            <circle cx="145" cy="160" r="3" class="draw-line brew-line" stroke="#92400E"/>
+            <circle cx="170" cy="110" r="2" class="draw-line brew-line" stroke="#92400E"/>
+            <circle cx="125" cy="180" r="2" class="draw-line brew-line" stroke="#92400E"/>
+            <!-- Water level -->
+            <line x1="105" y1="90" x2="195" y2="90" class="draw-line brew-line" stroke="#C2410C" stroke-dasharray="4 8"/>
+            <!-- Ice cubes -->
+            <rect x="120" y="200" width="20" height="20" rx="3" class="draw-line brew-line" stroke="#A8A29E" transform="rotate(15, 130, 210)"/>
+            <rect x="155" y="210" width="18" height="18" rx="3" class="draw-line brew-line" stroke="#A8A29E" transform="rotate(-10, 164, 219)"/>
+            <!-- Clock icon -->
+            <circle cx="250" cy="80" r="20" class="draw-line brew-line" stroke="#A8A29E"/>
+            <line x1="250" y1="80" x2="250" y2="68" class="draw-line brew-line" stroke="#A8A29E"/>
+            <line x1="250" y1="80" x2="260" y2="85" class="draw-line brew-line" stroke="#A8A29E"/>
+            <text x="245" y="115" font-size="10" fill="#A8A29E" font-family="Satoshi, sans-serif">12-24h</text>
+          </svg>
+        </div>
+
+        <!-- Instructions side -->
+        <div id="brew-content">
+          <!-- Pour Over (default) -->
+          <div class="brew-panel" id="panel-pourover">
+            <h3 class="font-display text-charcoal text-2xl md:text-3xl tracking-tight">Pour Over</h3>
+            <p class="text-charcoal/60 mt-2 text-sm">Clean, bright, and nuanced. The method that reveals the most about a coffee's origin.</p>
+            <ol class="mt-8 space-y-6">
+              <li class="flex gap-4">
+                <span class="text-ember font-display text-2xl leading-none mt-0.5">1</span>
+                <div>
+                  <p class="font-medium text-charcoal">Heat water to 205&deg;F</p>
+                  <p class="text-charcoal/50 text-sm mt-1">Just off boiling. Use a gooseneck kettle for control.</p>
+                </div>
+              </li>
+              <li class="flex gap-4">
+                <span class="text-ember font-display text-2xl leading-none mt-0.5">2</span>
+                <div>
+                  <p class="font-medium text-charcoal">Grind 22g medium-fine</p>
+                  <p class="text-charcoal/50 text-sm mt-1">Texture like table salt. Adjust finer if brew is fast and sour.</p>
+                </div>
+              </li>
+              <li class="flex gap-4">
+                <span class="text-ember font-display text-2xl leading-none mt-0.5">3</span>
+                <div>
+                  <p class="font-medium text-charcoal">Bloom with 50g water, wait 30s</p>
+                  <p class="text-charcoal/50 text-sm mt-1">Watch the grounds puff and release CO2. Fresh coffee blooms dramatically.</p>
+                </div>
+              </li>
+              <li class="flex gap-4">
+                <span class="text-ember font-display text-2xl leading-none mt-0.5">4</span>
+                <div>
+                  <p class="font-medium text-charcoal">Pour to 350g in slow spirals</p>
+                  <p class="text-charcoal/50 text-sm mt-1">Keep the stream thin and steady. Total brew time: 3:00 - 3:30.</p>
+                </div>
+              </li>
+            </ol>
+            <div class="mt-8 flex gap-6 text-sm">
+              <div><span class="text-charcoal/40">Ratio</span><br><span class="font-medium">1:16</span></div>
+              <div><span class="text-charcoal/40">Time</span><br><span class="font-medium">3:00 - 3:30</span></div>
+              <div><span class="text-charcoal/40">Temp</span><br><span class="font-medium">205&deg;F</span></div>
+            </div>
+          </div>
+
+          <!-- French Press -->
+          <div class="brew-panel hidden" id="panel-frenchpress">
+            <h3 class="font-display text-charcoal text-2xl md:text-3xl tracking-tight">French Press</h3>
+            <p class="text-charcoal/60 mt-2 text-sm">Full-bodied and rich. The immersion method that maximizes texture and sweetness.</p>
+            <ol class="mt-8 space-y-6">
+              <li class="flex gap-4">
+                <span class="text-ember font-display text-2xl leading-none mt-0.5">1</span>
+                <div>
+                  <p class="font-medium text-charcoal">Heat water to 200&deg;F</p>
+                  <p class="text-charcoal/50 text-sm mt-1">Slightly cooler than pour over. Let kettle sit 30 seconds off boil.</p>
+                </div>
+              </li>
+              <li class="flex gap-4">
+                <span class="text-ember font-display text-2xl leading-none mt-0.5">2</span>
+                <div>
+                  <p class="font-medium text-charcoal">Grind 30g coarse</p>
+                  <p class="text-charcoal/50 text-sm mt-1">Like raw sugar or coarse sea salt. Too fine and you'll get sludge.</p>
+                </div>
+              </li>
+              <li class="flex gap-4">
+                <span class="text-ember font-display text-2xl leading-none mt-0.5">3</span>
+                <div>
+                  <p class="font-medium text-charcoal">Add 500g water, stir once</p>
+                  <p class="text-charcoal/50 text-sm mt-1">Pour all at once, give one gentle stir to saturate the grounds.</p>
+                </div>
+              </li>
+              <li class="flex gap-4">
+                <span class="text-ember font-display text-2xl leading-none mt-0.5">4</span>
+                <div>
+                  <p class="font-medium text-charcoal">Wait 4 minutes, press slowly</p>
+                  <p class="text-charcoal/50 text-sm mt-1">Don't rush the press. 20-30 seconds, steady pressure. Pour immediately.</p>
+                </div>
+              </li>
+            </ol>
+            <div class="mt-8 flex gap-6 text-sm">
+              <div><span class="text-charcoal/40">Ratio</span><br><span class="font-medium">1:15</span></div>
+              <div><span class="text-charcoal/40">Time</span><br><span class="font-medium">4:00</span></div>
+              <div><span class="text-charcoal/40">Temp</span><br><span class="font-medium">200&deg;F</span></div>
+            </div>
+          </div>
+
+          <!-- Espresso -->
+          <div class="brew-panel hidden" id="panel-espresso">
+            <h3 class="font-display text-charcoal text-2xl md:text-3xl tracking-tight">Espresso</h3>
+            <p class="text-charcoal/60 mt-2 text-sm">Concentrated intensity. Pressure-driven extraction that amplifies every note.</p>
+            <ol class="mt-8 space-y-6">
+              <li class="flex gap-4">
+                <span class="text-ember font-display text-2xl leading-none mt-0.5">1</span>
+                <div>
+                  <p class="font-medium text-charcoal">Dose 18g into portafilter</p>
+                  <p class="text-charcoal/50 text-sm mt-1">Use a scale. Distribution matters: WDT tool or gentle tap to settle.</p>
+                </div>
+              </li>
+              <li class="flex gap-4">
+                <span class="text-ember font-display text-2xl leading-none mt-0.5">2</span>
+                <div>
+                  <p class="font-medium text-charcoal">Tamp level at 30 lbs pressure</p>
+                  <p class="text-charcoal/50 text-sm mt-1">Flat and even. The puck surface should look like polished stone.</p>
+                </div>
+              </li>
+              <li class="flex gap-4">
+                <span class="text-ember font-display text-2xl leading-none mt-0.5">3</span>
+                <div>
+                  <p class="font-medium text-charcoal">Pull for 25-30 seconds</p>
+                  <p class="text-charcoal/50 text-sm mt-1">Target 36-40g out. Should start as a slow drip, then thicken into a honey-like stream.</p>
+                </div>
+              </li>
+              <li class="flex gap-4">
+                <span class="text-ember font-display text-2xl leading-none mt-0.5">4</span>
+                <div>
+                  <p class="font-medium text-charcoal">Serve immediately</p>
+                  <p class="text-charcoal/50 text-sm mt-1">Espresso degrades fast. Drink within 60 seconds of pulling or pour over milk.</p>
+                </div>
+              </li>
+            </ol>
+            <div class="mt-8 flex gap-6 text-sm">
+              <div><span class="text-charcoal/40">Ratio</span><br><span class="font-medium">1:2</span></div>
+              <div><span class="text-charcoal/40">Time</span><br><span class="font-medium">25-30s</span></div>
+              <div><span class="text-charcoal/40">Temp</span><br><span class="font-medium">200&deg;F</span></div>
+            </div>
+          </div>
+
+          <!-- Cold Brew -->
+          <div class="brew-panel hidden" id="panel-coldbrew">
+            <h3 class="font-display text-charcoal text-2xl md:text-3xl tracking-tight">Cold Brew</h3>
+            <p class="text-charcoal/60 mt-2 text-sm">Smooth and patient. Time does the work that heat usually handles.</p>
+            <ol class="mt-8 space-y-6">
+              <li class="flex gap-4">
+                <span class="text-ember font-display text-2xl leading-none mt-0.5">1</span>
+                <div>
+                  <p class="font-medium text-charcoal">Grind 100g extra coarse</p>
+                  <p class="text-charcoal/50 text-sm mt-1">Like peppercorns. Fine grinds over-extract during the long steep.</p>
+                </div>
+              </li>
+              <li class="flex gap-4">
+                <span class="text-ember font-display text-2xl leading-none mt-0.5">2</span>
+                <div>
+                  <p class="font-medium text-charcoal">Combine with 700g cold water</p>
+                  <p class="text-charcoal/50 text-sm mt-1">Filtered water, room temperature or cold. Stir to fully saturate the grounds.</p>
+                </div>
+              </li>
+              <li class="flex gap-4">
+                <span class="text-ember font-display text-2xl leading-none mt-0.5">3</span>
+                <div>
+                  <p class="font-medium text-charcoal">Steep 16-20 hours in fridge</p>
+                  <p class="text-charcoal/50 text-sm mt-1">Cover and forget. Under 12 hours tastes thin, over 24 gets bitter.</p>
+                </div>
+              </li>
+              <li class="flex gap-4">
+                <span class="text-ember font-display text-2xl leading-none mt-0.5">4</span>
+                <div>
+                  <p class="font-medium text-charcoal">Strain and dilute 1:1</p>
+                  <p class="text-charcoal/50 text-sm mt-1">This makes a concentrate. Cut with water, milk, or pour over ice. Keeps 10 days.</p>
+                </div>
+              </li>
+            </ol>
+            <div class="mt-8 flex gap-6 text-sm">
+              <div><span class="text-charcoal/40">Ratio</span><br><span class="font-medium">1:7</span></div>
+              <div><span class="text-charcoal/40">Time</span><br><span class="font-medium">16-20h</span></div>
+              <div><span class="text-charcoal/40">Temp</span><br><span class="font-medium">Cold</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- SECTION 3: PHILOSOPHY - Asymmetric Split -->
+  <!-- ============================================ -->
+  <section id="philosophy" class="relative py-24 md:py-32 bg-cream">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center">
+        <!-- Image: 7 columns -->
+        <div class="md:col-span-7 relative">
+          <div class="aspect-[3/4] md:aspect-[4/5] rounded-lg overflow-hidden">
+            <img src="images/philosophy.jpg" alt="Coffee roastery interior with exposed brick and copper machines" class="w-full h-full object-cover" loading="lazy" id="philosophy-img">
+          </div>
+          <!-- Floating stat -->
+          <div class="absolute -bottom-6 -right-4 md:-right-8 bg-charcoal text-cream px-6 py-4 rounded-lg shadow-lg floating-stat" id="stat-1">
+            <span class="text-3xl md:text-4xl font-display text-ember">47</span>
+            <p class="text-sm text-warmgray mt-1">partner farms</p>
+          </div>
+        </div>
+
+        <!-- Text: 5 columns -->
+        <div class="md:col-span-5">
+          <span class="text-ember text-sm tracking-[0.3em] uppercase font-medium">Our Philosophy</span>
+          <h2 class="font-display text-charcoal text-3xl md:text-5xl mt-4 tracking-tighter leading-[1.05]">
+            Coffee is a<br>conversation,<br>not a commodity.
+          </h2>
+          <p class="text-charcoal/70 mt-6 text-base leading-relaxed max-w-[50ch]">
+            We believe every cup should trace back to a place, a person, a season. Our roasters spend more time tasting than roasting, because understanding flavor is the only way to honor the work that produced it.
+          </p>
+          <p class="text-charcoal/70 mt-4 text-base leading-relaxed max-w-[50ch]">
+            Direct trade means direct relationships. We visit our partner farms yearly, pay premiums that fund community projects, and commit to multi-year contracts that give farmers the stability to invest in quality.
+          </p>
+
+          <!-- Floating stats -->
+          <div class="flex gap-8 mt-10">
+            <div class="floating-stat" id="stat-2">
+              <span class="text-3xl md:text-4xl font-display text-ember">3</span>
+              <p class="text-sm text-charcoal/50 mt-1">continents</p>
+            </div>
+            <div class="floating-stat" id="stat-3">
+              <span class="text-3xl md:text-4xl font-display text-ember">2018</span>
+              <p class="text-sm text-charcoal/50 mt-1">small batch since</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- SECTION 4: COFFEE COLLECTION - Accordion Slider -->
+  <!-- ============================================ -->
+  <section id="collection" class="py-24 md:py-32 bg-charcoal">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+      <div class="flex items-end justify-between mb-12">
+        <div>
+          <span class="text-ember text-sm tracking-[0.3em] uppercase font-medium">The Collection</span>
+          <h2 class="font-display text-cream text-3xl md:text-5xl mt-3 tracking-tighter">Current Roasts</h2>
+        </div>
+        <p class="hidden md:block text-warmgray text-sm max-w-[30ch] text-right">Hover each blend to explore origin and tasting notes</p>
+      </div>
+
+      <!-- Accordion strips -->
+      <div class="flex gap-2 h-[500px] md:h-[600px]" id="accordion-container">
+        <!-- Strip 1 -->
+        <div class="accordion-strip rounded-lg" style="background: linear-gradient(180deg, #78350F 0%, #451A03 100%)">
+          <div class="h-full flex flex-col justify-between p-6 relative">
+            <div>
+              <span class="text-cream/60 text-xs tracking-[0.2em] uppercase">Ethiopia</span>
+              <h3 class="font-display text-cream text-xl md:text-2xl mt-1 whitespace-nowrap">Yirgacheffe</h3>
+            </div>
+            <div class="strip-content">
+              <div class="flex flex-wrap gap-2 mb-4">
+                <span class="flavor-tag text-xs px-3 py-1 rounded-full bg-cream/10 text-cream/80 border border-cream/20">Blueberry</span>
+                <span class="flavor-tag text-xs px-3 py-1 rounded-full bg-cream/10 text-cream/80 border border-cream/20">Jasmine</span>
+                <span class="flavor-tag text-xs px-3 py-1 rounded-full bg-cream/10 text-cream/80 border border-cream/20">Bergamot</span>
+              </div>
+              <p class="text-cream/60 text-sm leading-relaxed">Light roast. Washed process. Grown at 1,950m in the Gedeo zone. Floral and delicate with a citrus-bright finish.</p>
+              <div class="mt-4 flex items-center gap-3">
+                <div class="flex gap-1">
+                  <div class="w-2 h-2 rounded-full bg-ember"></div>
+                  <div class="w-2 h-2 rounded-full bg-ember"></div>
+                  <div class="w-2 h-2 rounded-full bg-ember/40"></div>
+                  <div class="w-2 h-2 rounded-full bg-ember/40"></div>
+                  <div class="w-2 h-2 rounded-full bg-ember/40"></div>
+                </div>
+                <span class="text-cream/40 text-xs">Light Roast</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Strip 2 -->
+        <div class="accordion-strip rounded-lg" style="background: linear-gradient(180deg, #92400E 0%, #78350F 100%)">
+          <div class="h-full flex flex-col justify-between p-6">
+            <div>
+              <span class="text-cream/60 text-xs tracking-[0.2em] uppercase">Colombia</span>
+              <h3 class="font-display text-cream text-xl md:text-2xl mt-1 whitespace-nowrap">Huila Reserve</h3>
+            </div>
+            <div class="strip-content">
+              <div class="flex flex-wrap gap-2 mb-4">
+                <span class="flavor-tag text-xs px-3 py-1 rounded-full bg-cream/10 text-cream/80 border border-cream/20">Caramel</span>
+                <span class="flavor-tag text-xs px-3 py-1 rounded-full bg-cream/10 text-cream/80 border border-cream/20">Red Apple</span>
+                <span class="flavor-tag text-xs px-3 py-1 rounded-full bg-cream/10 text-cream/80 border border-cream/20">Chocolate</span>
+              </div>
+              <p class="text-cream/60 text-sm leading-relaxed">Medium roast. Honey process. From the Pitalito region at 1,750m. Sweet and balanced with a silky body and toffee finish.</p>
+              <div class="mt-4 flex items-center gap-3">
+                <div class="flex gap-1">
+                  <div class="w-2 h-2 rounded-full bg-ember"></div>
+                  <div class="w-2 h-2 rounded-full bg-ember"></div>
+                  <div class="w-2 h-2 rounded-full bg-ember"></div>
+                  <div class="w-2 h-2 rounded-full bg-ember/40"></div>
+                  <div class="w-2 h-2 rounded-full bg-ember/40"></div>
+                </div>
+                <span class="text-cream/40 text-xs">Medium Roast</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Strip 3 -->
+        <div class="accordion-strip rounded-lg" style="background: linear-gradient(180deg, #44403C 0%, #1C1917 100%)">
+          <div class="h-full flex flex-col justify-between p-6">
+            <div>
+              <span class="text-cream/60 text-xs tracking-[0.2em] uppercase">Guatemala</span>
+              <h3 class="font-display text-cream text-xl md:text-2xl mt-1 whitespace-nowrap">Antigua Dark</h3>
+            </div>
+            <div class="strip-content">
+              <div class="flex flex-wrap gap-2 mb-4">
+                <span class="flavor-tag text-xs px-3 py-1 rounded-full bg-cream/10 text-cream/80 border border-cream/20">Dark Cocoa</span>
+                <span class="flavor-tag text-xs px-3 py-1 rounded-full bg-cream/10 text-cream/80 border border-cream/20">Walnut</span>
+                <span class="flavor-tag text-xs px-3 py-1 rounded-full bg-cream/10 text-cream/80 border border-cream/20">Molasses</span>
+              </div>
+              <p class="text-cream/60 text-sm leading-relaxed">Dark roast. Natural process. Volcanic soil at 1,500m in the Antigua valley. Bold, smoky, with a bittersweet depth and long finish.</p>
+              <div class="mt-4 flex items-center gap-3">
+                <div class="flex gap-1">
+                  <div class="w-2 h-2 rounded-full bg-ember"></div>
+                  <div class="w-2 h-2 rounded-full bg-ember"></div>
+                  <div class="w-2 h-2 rounded-full bg-ember"></div>
+                  <div class="w-2 h-2 rounded-full bg-ember"></div>
+                  <div class="w-2 h-2 rounded-full bg-ember/40"></div>
+                </div>
+                <span class="text-cream/40 text-xs">Dark Roast</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Strip 4 -->
+        <div class="accordion-strip rounded-lg" style="background: linear-gradient(180deg, #6B7F6B 0%, #3D5A3D 100%)">
+          <div class="h-full flex flex-col justify-between p-6">
+            <div>
+              <span class="text-cream/60 text-xs tracking-[0.2em] uppercase">Seasonal Blend</span>
+              <h3 class="font-display text-cream text-xl md:text-2xl mt-1 whitespace-nowrap">Hawthorne</h3>
+            </div>
+            <div class="strip-content">
+              <div class="flex flex-wrap gap-2 mb-4">
+                <span class="flavor-tag text-xs px-3 py-1 rounded-full bg-cream/10 text-cream/80 border border-cream/20">Stone Fruit</span>
+                <span class="flavor-tag text-xs px-3 py-1 rounded-full bg-cream/10 text-cream/80 border border-cream/20">Brown Sugar</span>
+                <span class="flavor-tag text-xs px-3 py-1 rounded-full bg-cream/10 text-cream/80 border border-cream/20">Almond</span>
+              </div>
+              <p class="text-cream/60 text-sm leading-relaxed">Medium roast. Our flagship blend, named for our street. Ethiopia and Colombia in rotation, built for everyday drinking. Approachable and nuanced.</p>
+              <div class="mt-4 flex items-center gap-3">
+                <div class="flex gap-1">
+                  <div class="w-2 h-2 rounded-full bg-ember"></div>
+                  <div class="w-2 h-2 rounded-full bg-ember"></div>
+                  <div class="w-2 h-2 rounded-full bg-ember"></div>
+                  <div class="w-2 h-2 rounded-full bg-ember/40"></div>
+                  <div class="w-2 h-2 rounded-full bg-ember/40"></div>
+                </div>
+                <span class="text-cream/40 text-xs">Medium Roast</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Strip 5 -->
+        <div class="accordion-strip rounded-lg" style="background: linear-gradient(180deg, #C2410C 0%, #7C2D12 100%)">
+          <div class="h-full flex flex-col justify-between p-6">
+            <div>
+              <span class="text-cream/60 text-xs tracking-[0.2em] uppercase">Limited Release</span>
+              <h3 class="font-display text-cream text-xl md:text-2xl mt-1 whitespace-nowrap">Gesha Lot #7</h3>
+            </div>
+            <div class="strip-content">
+              <div class="flex flex-wrap gap-2 mb-4">
+                <span class="flavor-tag text-xs px-3 py-1 rounded-full bg-cream/10 text-cream/80 border border-cream/20">Peach</span>
+                <span class="flavor-tag text-xs px-3 py-1 rounded-full bg-cream/10 text-cream/80 border border-cream/20">Honeysuckle</span>
+                <span class="flavor-tag text-xs px-3 py-1 rounded-full bg-cream/10 text-cream/80 border border-cream/20">Lemongrass</span>
+              </div>
+              <p class="text-cream/60 text-sm leading-relaxed">Light roast. Washed Gesha from Finca El Paraiso, Colombia. Extraordinarily complex, tea-like body, electric acidity. Only 12 bags produced.</p>
+              <div class="mt-4 flex items-center gap-3">
+                <div class="flex gap-1">
+                  <div class="w-2 h-2 rounded-full bg-ember"></div>
+                  <div class="w-2 h-2 rounded-full bg-ember/40"></div>
+                  <div class="w-2 h-2 rounded-full bg-ember/40"></div>
+                  <div class="w-2 h-2 rounded-full bg-ember/40"></div>
+                  <div class="w-2 h-2 rounded-full bg-ember/40"></div>
+                </div>
+                <span class="text-cream/40 text-xs">Light Roast</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- SECTION 6: PORTLAND - Parallax Layers -->
+  <!-- ============================================ -->
+  <section id="portland" class="relative min-h-[100dvh] overflow-hidden bg-charcoal">
+    <!-- Single background: Roastery interior -->
+    <div class="absolute inset-0" id="parallax-bg">
+      <img src="images/portland-mid.jpg" alt="Modern industrial coffee roastery interior with large windows" class="w-full h-[110%] object-cover object-center" loading="lazy">
+      <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/70 to-charcoal/40"></div>
+    </div>
+
+    <!-- Content -->
+    <div class="relative z-10 min-h-[100dvh] flex items-end pb-16 md:pb-24">
+      <div class="max-w-[1400px] mx-auto px-6 md:px-10 w-full">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-end">
+          <!-- Left: heading + description -->
+          <div>
+            <span class="text-ember text-sm tracking-[0.3em] uppercase font-medium">Visit Us</span>
+            <h2 class="font-display text-cream text-4xl md:text-6xl mt-4 tracking-tighter leading-[0.95]">
+              Our Portland<br>Roastery
+            </h2>
+            <p class="text-warmgray mt-4 text-base leading-relaxed max-w-[45ch]">
+              Walk in and watch the roasters work. Grab a cup from our tasting bar. Sit in the courtyard and let the aroma do the talking.
+            </p>
+          </div>
+
+          <!-- Right: address card -->
+          <div class="bg-charcoal/80 backdrop-blur-sm border border-cream/10 rounded-2xl p-8 md:p-10">
+            <p class="text-cream text-xl font-display">742 SE Hawthorne Blvd</p>
+            <p class="text-warmgray mt-1">Portland, OR 97214</p>
+            <div class="mt-6 space-y-2 border-t border-cream/10 pt-6">
+              <div class="flex justify-between">
+                <span class="text-cream/60 text-sm">Mon - Fri</span>
+                <span class="text-cream text-sm font-medium">6:30am - 5pm</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-cream/60 text-sm">Sat - Sun</span>
+                <span class="text-cream text-sm font-medium">7am - 4pm</span>
+              </div>
+            </div>
+            <a href="#" class="inline-block mt-6 w-full text-center px-6 py-3 bg-ember text-cream text-sm tracking-[0.15em] uppercase rounded-lg hover:bg-ember/90 transition-colors magnetic-btn">
+              Get Directions
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- SECTION 8: COMMUNITY - Kinetic Marquee -->
+  <!-- ============================================ -->
+  <section id="community" class="py-24 md:py-32 bg-charcoal overflow-hidden">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-10 mb-12">
+      <span class="text-ember text-sm tracking-[0.3em] uppercase font-medium">Community</span>
+      <h2 class="font-display text-cream text-3xl md:text-5xl mt-3 tracking-tighter">What people say</h2>
+    </div>
+
+    <!-- Marquee row 1 -->
+    <div class="overflow-hidden py-4">
+      <div class="marquee-track flex gap-6 whitespace-nowrap" style="width: max-content;">
+        <div class="inline-flex items-center gap-4 bg-cream/5 border border-cream/10 rounded-full px-6 py-3">
+          <span class="text-cream/80 text-sm">"The Yirgacheffe changed how I think about coffee. It tastes like flowers."</span>
+          <span class="text-warmgray text-xs shrink-0">- Mila R.</span>
+        </div>
+        <div class="inline-flex items-center gap-4 bg-cream/5 border border-cream/10 rounded-full px-6 py-3">
+          <span class="text-cream/80 text-sm">"Best roastery in Portland. Not even close. The Hawthorne blend is my daily."</span>
+          <span class="text-warmgray text-xs shrink-0">- Thomas K.</span>
+        </div>
+        <div class="inline-flex items-center gap-4 bg-cream/5 border border-cream/10 rounded-full px-6 py-3">
+          <span class="text-cream/80 text-sm">"Visited from Seattle. Bought 4 bags. Zero regrets."</span>
+          <span class="text-warmgray text-xs shrink-0">- Aya N.</span>
+        </div>
+        <div class="inline-flex items-center gap-4 bg-cream/5 border border-cream/10 rounded-full px-6 py-3">
+          <span class="text-cream/80 text-sm">"The subscription is flawless. Fresh beans every two weeks, never a bad batch."</span>
+          <span class="text-warmgray text-xs shrink-0">- Diego V.</span>
+        </div>
+        <div class="inline-flex items-center gap-4 bg-cream/5 border border-cream/10 rounded-full px-6 py-3">
+          <span class="text-cream/80 text-sm">"Their Gesha Lot #7 was transcendent. I've been chasing that taste for months."</span>
+          <span class="text-warmgray text-xs shrink-0">- Priya S.</span>
+        </div>
+        <div class="inline-flex items-center gap-4 bg-cream/5 border border-cream/10 rounded-full px-6 py-3">
+          <span class="text-cream/80 text-sm">"I drive 40 minutes for their cold brew. Nothing else compares."</span>
+          <span class="text-warmgray text-xs shrink-0">- Jordan W.</span>
+        </div>
+        <!-- Duplicate for seamless loop -->
+        <div class="inline-flex items-center gap-4 bg-cream/5 border border-cream/10 rounded-full px-6 py-3">
+          <span class="text-cream/80 text-sm">"The Yirgacheffe changed how I think about coffee. It tastes like flowers."</span>
+          <span class="text-warmgray text-xs shrink-0">- Mila R.</span>
+        </div>
+        <div class="inline-flex items-center gap-4 bg-cream/5 border border-cream/10 rounded-full px-6 py-3">
+          <span class="text-cream/80 text-sm">"Best roastery in Portland. Not even close. The Hawthorne blend is my daily."</span>
+          <span class="text-warmgray text-xs shrink-0">- Thomas K.</span>
+        </div>
+        <div class="inline-flex items-center gap-4 bg-cream/5 border border-cream/10 rounded-full px-6 py-3">
+          <span class="text-cream/80 text-sm">"Visited from Seattle. Bought 4 bags. Zero regrets."</span>
+          <span class="text-warmgray text-xs shrink-0">- Aya N.</span>
+        </div>
+        <div class="inline-flex items-center gap-4 bg-cream/5 border border-cream/10 rounded-full px-6 py-3">
+          <span class="text-cream/80 text-sm">"The subscription is flawless. Fresh beans every two weeks, never a bad batch."</span>
+          <span class="text-warmgray text-xs shrink-0">- Diego V.</span>
+        </div>
+        <div class="inline-flex items-center gap-4 bg-cream/5 border border-cream/10 rounded-full px-6 py-3">
+          <span class="text-cream/80 text-sm">"Their Gesha Lot #7 was transcendent. I've been chasing that taste for months."</span>
+          <span class="text-warmgray text-xs shrink-0">- Priya S.</span>
+        </div>
+        <div class="inline-flex items-center gap-4 bg-cream/5 border border-cream/10 rounded-full px-6 py-3">
+          <span class="text-cream/80 text-sm">"I drive 40 minutes for their cold brew. Nothing else compares."</span>
+          <span class="text-warmgray text-xs shrink-0">- Jordan W.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Marquee row 2 (reversed) -->
+    <div class="overflow-hidden py-4">
+      <div class="marquee-track flex gap-6 whitespace-nowrap" style="width: max-content; animation-direction: reverse;">
+        <div class="inline-flex items-center gap-4 bg-cream/5 border border-cream/10 rounded-full px-6 py-3">
+          <span class="text-cream/80 text-sm">"Finally, a roastery that cares about the farmers as much as the flavor."</span>
+          <span class="text-warmgray text-xs shrink-0">- Hannah L.</span>
+        </div>
+        <div class="inline-flex items-center gap-4 bg-cream/5 border border-cream/10 rounded-full px-6 py-3">
+          <span class="text-cream/80 text-sm">"The roastery tour was incredible. You can taste the difference fresh makes."</span>
+          <span class="text-warmgray text-xs shrink-0">- Marcus B.</span>
+        </div>
+        <div class="inline-flex items-center gap-4 bg-cream/5 border border-cream/10 rounded-full px-6 py-3">
+          <span class="text-cream/80 text-sm">"Ember turned my partner into a coffee person. That's not easy."</span>
+          <span class="text-warmgray text-xs shrink-0">- Sam T.</span>
+        </div>
+        <div class="inline-flex items-center gap-4 bg-cream/5 border border-cream/10 rounded-full px-6 py-3">
+          <span class="text-cream/80 text-sm">"The Antigua Dark in a French press is my winter ritual. Absolute perfection."</span>
+          <span class="text-warmgray text-xs shrink-0">- Olivia C.</span>
+        </div>
+        <div class="inline-flex items-center gap-4 bg-cream/5 border border-cream/10 rounded-full px-6 py-3">
+          <span class="text-cream/80 text-sm">"Shipped to New York in 2 days. Fresher than anything I can buy locally."</span>
+          <span class="text-warmgray text-xs shrink-0">- Kenji M.</span>
+        </div>
+        <!-- Duplicate for seamless loop -->
+        <div class="inline-flex items-center gap-4 bg-cream/5 border border-cream/10 rounded-full px-6 py-3">
+          <span class="text-cream/80 text-sm">"Finally, a roastery that cares about the farmers as much as the flavor."</span>
+          <span class="text-warmgray text-xs shrink-0">- Hannah L.</span>
+        </div>
+        <div class="inline-flex items-center gap-4 bg-cream/5 border border-cream/10 rounded-full px-6 py-3">
+          <span class="text-cream/80 text-sm">"The roastery tour was incredible. You can taste the difference fresh makes."</span>
+          <span class="text-warmgray text-xs shrink-0">- Marcus B.</span>
+        </div>
+        <div class="inline-flex items-center gap-4 bg-cream/5 border border-cream/10 rounded-full px-6 py-3">
+          <span class="text-cream/80 text-sm">"Ember turned my partner into a coffee person. That's not easy."</span>
+          <span class="text-warmgray text-xs shrink-0">- Sam T.</span>
+        </div>
+        <div class="inline-flex items-center gap-4 bg-cream/5 border border-cream/10 rounded-full px-6 py-3">
+          <span class="text-cream/80 text-sm">"The Antigua Dark in a French press is my winter ritual. Absolute perfection."</span>
+          <span class="text-warmgray text-xs shrink-0">- Olivia C.</span>
+        </div>
+        <div class="inline-flex items-center gap-4 bg-cream/5 border border-cream/10 rounded-full px-6 py-3">
+          <span class="text-cream/80 text-sm">"Shipped to New York in 2 days. Fresher than anything I can buy locally."</span>
+          <span class="text-warmgray text-xs shrink-0">- Kenji M.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- SECTION 9: SUBSCRIBE CTA - Text Scramble -->
+  <!-- ============================================ -->
+  <section id="subscribe" class="relative min-h-[80vh] flex items-center overflow-hidden">
+    <div class="mesh-gradient absolute inset-0"></div>
+    <div class="absolute inset-0 bg-charcoal/30"></div>
+
+    <div class="relative z-10 max-w-[1400px] mx-auto px-6 md:px-10 w-full py-24 text-center">
+      <h2 class="font-display text-cream text-5xl md:text-7xl lg:text-8xl tracking-tighter" id="scramble-text">
+        Never Run Out
+      </h2>
+      <p class="text-cream/60 mt-6 text-lg max-w-[50ch] mx-auto leading-relaxed">
+        Fresh roasted beans delivered to your door. Choose your rhythm, pick your roast, and we handle the rest.
+      </p>
+
+      <!-- Subscription options -->
+      <div class="flex flex-wrap justify-center gap-4 mt-12">
+        <button class="magnetic-btn px-8 py-4 bg-cream text-charcoal rounded-lg font-medium text-sm tracking-wide hover:bg-cream/90 transition-colors">
+          Weekly <span class="text-charcoal/50 ml-1">$18/bag</span>
+        </button>
+        <button class="magnetic-btn px-8 py-4 bg-cream text-charcoal rounded-lg font-medium text-sm tracking-wide hover:bg-cream/90 transition-colors border-2 border-ember relative">
+          <span class="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-ember text-cream text-[10px] px-2 py-0.5 rounded-full tracking-wider uppercase">Popular</span>
+          Bi-Weekly <span class="text-charcoal/50 ml-1">$17/bag</span>
+        </button>
+        <button class="magnetic-btn px-8 py-4 bg-cream text-charcoal rounded-lg font-medium text-sm tracking-wide hover:bg-cream/90 transition-colors">
+          Monthly <span class="text-charcoal/50 ml-1">$16/bag</span>
+        </button>
+      </div>
+
+      <p class="text-cream/40 text-sm mt-8">Free shipping. Skip or cancel anytime. First bag ships within 24 hours.</p>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- SECTION 10: FOOTER -->
+  <!-- ============================================ -->
+  <footer class="bg-charcoal border-t border-cream/10 py-16 md:py-24">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-12">
+        <!-- Brand + illustration -->
+        <div class="md:col-span-5">
+          <h3 class="font-display text-cream text-3xl tracking-tight">Ember</h3>
+          <p class="text-warmgray mt-3 text-sm leading-relaxed max-w-[35ch]">
+            Small-batch specialty coffee, roasted with intention in Portland, Oregon since 2018.
+          </p>
+          <!-- Hand-drawn coffee plant SVG -->
+          <svg class="mt-8 w-48 h-48 opacity-20" viewBox="0 0 200 200" fill="none" stroke="#FAF7F2" stroke-width="1">
+            <!-- Stem -->
+            <path d="M100 180 Q95 140 100 100 Q105 60 95 30" stroke-linecap="round"/>
+            <!-- Left leaves -->
+            <path d="M100 140 Q70 130 60 120 Q70 110 100 120" stroke-linecap="round"/>
+            <path d="M95 110 Q65 100 55 90 Q65 80 95 90" stroke-linecap="round"/>
+            <path d="M100 80 Q75 70 65 60 Q75 50 100 60" stroke-linecap="round"/>
+            <!-- Right leaves -->
+            <path d="M100 130 Q130 120 140 110 Q130 100 100 110" stroke-linecap="round"/>
+            <path d="M100 100 Q135 90 145 80 Q135 70 100 80" stroke-linecap="round"/>
+            <path d="M95 70 Q120 60 130 50 Q120 40 95 50" stroke-linecap="round"/>
+            <!-- Coffee cherries -->
+            <circle cx="60" cy="120" r="4" fill="#C2410C" stroke="none"/>
+            <circle cx="55" cy="90" r="3" fill="#C2410C" stroke="none"/>
+            <circle cx="140" cy="110" r="4" fill="#C2410C" stroke="none"/>
+            <circle cx="145" cy="80" r="3" fill="#C2410C" stroke="none"/>
+            <!-- Leaf veins -->
+            <path d="M100 130 Q85 125 70 120" stroke-opacity="0.3"/>
+            <path d="M100 120 Q115 115 130 110" stroke-opacity="0.3"/>
+          </svg>
+        </div>
+
+        <!-- Navigation -->
+        <div class="md:col-span-2">
+          <h4 class="text-cream text-sm font-medium tracking-wide uppercase mb-4">Explore</h4>
+          <ul class="space-y-3">
+            <li><a href="#origin" class="text-warmgray text-sm hover:text-cream transition-colors">Our Story</a></li>
+            <li><a href="#collection" class="text-warmgray text-sm hover:text-cream transition-colors">Coffee</a></li>
+            <li><a href="#brewing" class="text-warmgray text-sm hover:text-cream transition-colors">Brew Guides</a></li>
+            <li><a href="#portland" class="text-warmgray text-sm hover:text-cream transition-colors">Visit</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="md:col-span-2">
+          <h4 class="text-cream text-sm font-medium tracking-wide uppercase mb-4">Contact</h4>
+          <ul class="space-y-3">
+            <li class="text-warmgray text-sm">hello@emberroasters.com</li>
+            <li class="text-warmgray text-sm">+1 (503) 847-2918</li>
+            <li class="text-warmgray text-sm">742 SE Hawthorne Blvd<br>Portland, OR 97214</li>
+          </ul>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="md:col-span-3">
+          <h4 class="text-cream text-sm font-medium tracking-wide uppercase mb-4">Newsletter</h4>
+          <p class="text-warmgray text-sm mb-4">Roast releases, origin stories, and brew tips. No spam, ever.</p>
+          <form class="flex gap-2" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Subscribed'; this.querySelector('input').value='';">
+            <label for="newsletter-email" class="sr-only">Email address</label>
+            <input
+              id="newsletter-email"
+              type="email"
+              placeholder="your@email.com"
+              class="flex-1 bg-cream/5 border border-cream/15 rounded-lg px-4 py-2.5 text-cream text-sm placeholder:text-cream/30 focus:outline-none focus:border-ember transition-colors"
+              required
+            >
+            <button type="submit" class="px-4 py-2.5 bg-ember text-cream rounded-lg text-sm font-medium hover:bg-ember/90 transition-colors shrink-0">
+              Join
+            </button>
+          </form>
+
+          <!-- Social links -->
+          <div class="flex gap-4 mt-6">
+            <a href="#" class="text-warmgray hover:text-cream transition-colors" aria-label="Instagram">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="2" y="2" width="20" height="20" rx="5"/>
+                <circle cx="12" cy="12" r="5"/>
+                <circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/>
+              </svg>
+            </a>
+            <a href="#" class="text-warmgray hover:text-cream transition-colors" aria-label="Twitter">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M4 4l6.5 8L4 20h2l5.5-6.5L16 20h4l-7-8.5L19.5 4h-2L12.5 10 8 4z"/>
+              </svg>
+            </a>
+            <a href="#" class="text-warmgray hover:text-cream transition-colors" aria-label="TikTok">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="mt-16 pt-6 border-t border-cream/10 flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-warmgray/50 text-xs">2024 Ember Roasters. Portland, Oregon.</p>
+        <div class="flex gap-6">
+          <a href="#" class="text-warmgray/50 text-xs hover:text-warmgray transition-colors">Privacy</a>
+          <a href="#" class="text-warmgray/50 text-xs hover:text-warmgray transition-colors">Terms</a>
+          <a href="#" class="text-warmgray/50 text-xs hover:text-warmgray transition-colors">Accessibility</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================ -->
+  <!-- JAVASCRIPT -->
+  <!-- ============================================ -->
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    // ---- Mobile menu ----
+    const menuToggle = document.getElementById('menu-toggle');
+    const menuClose = document.getElementById('menu-close');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    menuToggle.addEventListener('click', () => {
+      mobileMenu.style.opacity = '1';
+      mobileMenu.style.pointerEvents = 'auto';
+    });
+    menuClose.addEventListener('click', () => {
+      mobileMenu.style.opacity = '0';
+      mobileMenu.style.pointerEvents = 'none';
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.style.opacity = '0';
+        mobileMenu.style.pointerEvents = 'none';
+      });
+    });
+
+    // ---- SECTION 1: Pinned Curtain Reveal ----
+    // Hero is 200vh tall with a sticky inner. ScrollTrigger scrubs the curtain open
+    // over the first 100vh of scroll, then releases and you continue to origin.
+    const heroTl = gsap.timeline({
+      scrollTrigger: {
+        trigger: '#hero',
+        start: 'top top',
+        end: '50% top',
+        scrub: 0.5,
+      }
+    });
+    heroTl.to('.curtain-left', { xPercent: -100, ease: 'none' }, 0);
+    heroTl.to('.curtain-right', { xPercent: 100, ease: 'none' }, 0);
+
+    // ---- SECTION 2: Horizontal Scroll ----
+    if (window.innerWidth > 768) {
+      const track = document.getElementById('horizontal-track');
+      const wrapper = document.getElementById('horizontal-wrapper');
+      const panelEls = track.querySelectorAll('.horizontal-panel');
+      const totalWidth = panelEls.length * window.innerWidth;
+      const scrollDistance = totalWidth - window.innerWidth;
+
+      gsap.to(track, {
+        x: () => -scrollDistance,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: wrapper,
+          start: 'top top',
+          end: () => '+=' + scrollDistance,
+          pin: true,
+          scrub: 1,
+          invalidateOnRefresh: true,
+        }
+      });
+
+      // Animate the SVG connecting lines
+      gsap.utils.toArray('.origin-line').forEach((line, i) => {
+        gsap.to(line, {
+          strokeDashoffset: 0,
+          scrollTrigger: {
+            trigger: wrapper,
+            start: () => 'top+=' + (i * window.innerWidth * 0.8) + ' top',
+            end: () => 'top+=' + ((i + 1) * window.innerWidth * 0.5) + ' top',
+            scrub: 1,
+          }
+        });
+      });
+    }
+
+    // ---- SECTION 3: Philosophy floating stats ----
+    gsap.utils.toArray('.floating-stat').forEach((stat, i) => {
+      gsap.from(stat, {
+        y: 40 + i * 20,
+        opacity: 0,
+        duration: 1,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: stat,
+          start: 'top 85%',
+          toggleActions: 'play none none reverse',
+        }
+      });
+    });
+
+    gsap.from('#philosophy-img', {
+      scale: 1.1,
+      duration: 1.5,
+      ease: 'power2.out',
+      scrollTrigger: {
+        trigger: '#philosophy',
+        start: 'top 70%',
+        toggleActions: 'play none none reverse',
+      }
+    });
+
+    // ---- SECTION 4: Accordion stagger reveal ----
+    gsap.from('#accordion-container .accordion-strip', {
+      y: 60,
+      opacity: 0,
+      stagger: 0.1,
+      duration: 0.8,
+      ease: 'power2.out',
+      scrollTrigger: {
+        trigger: '#collection',
+        start: 'top 70%',
+        toggleActions: 'play none none reverse',
+      }
+    });
+
+    // ---- SECTION 5: Roast pinned video with text transitions + thermometer ----
+    const roastWrapper = document.getElementById('roast-pin-wrapper');
+    const roastLight = document.getElementById('roast-light');
+    const roastMedium = document.getElementById('roast-medium');
+    const roastDark = document.getElementById('roast-dark');
+    const roastOverlay = document.getElementById('roast-overlay');
+    const thermoFill = document.getElementById('thermo-fill');
+    const thermoTemp = document.getElementById('thermo-temp');
+
+    // Single ScrollTrigger with onUpdate - way less jank than multiple overlapping triggers
+    ScrollTrigger.create({
+      trigger: roastWrapper,
+      start: 'top top',
+      end: 'bottom bottom',
+      pin: '#roast-sticky',
+      scrub: true,
+      onUpdate: (self) => {
+        const p = self.progress; // 0 to 1
+
+        // Text transitions: light (0-0.33), medium (0.33-0.66), dark (0.66-1)
+        let lightOp = 0, medOp = 0, darkOp = 0;
+        if (p < 0.25) {
+          lightOp = 1;
+        } else if (p < 0.4) {
+          const t = (p - 0.25) / 0.15;
+          lightOp = 1 - t;
+          medOp = t;
+        } else if (p < 0.6) {
+          medOp = 1;
+        } else if (p < 0.75) {
+          const t = (p - 0.6) / 0.15;
+          medOp = 1 - t;
+          darkOp = t;
+        } else {
+          darkOp = 1;
+        }
+
+        roastLight.style.opacity = lightOp;
+        roastMedium.style.opacity = medOp;
+        roastDark.style.opacity = darkOp;
+
+        // Color overlay: amber -> orange -> deep red
+        const r = Math.round(217 - p * 90);
+        const g = Math.round(119 - p * 90);
+        const b = Math.round(6 + p * 23);
+        const a = 0.1 + p * 0.15;
+        roastOverlay.style.backgroundColor = `rgba(${r},${g},${b},${a})`;
+
+        // Thermometer: fill height + color + temperature label
+        const fillPct = 20 + p * 75; // 20% to 95%
+        thermoFill.style.height = fillPct + '%';
+
+        // Gradient color shifts: amber -> orange -> red
+        const colors = [
+          [245, 158, 11],  // amber
+          [234, 88, 12],   // orange
+          [220, 38, 38],   // red
+        ];
+        const ci = p < 0.5 ? 0 : 1;
+        const ct = p < 0.5 ? p * 2 : (p - 0.5) * 2;
+        const c1 = colors[ci], c2 = colors[ci + 1];
+        const cr = Math.round(c1[0] + (c2[0] - c1[0]) * ct);
+        const cg = Math.round(c1[1] + (c2[1] - c1[1]) * ct);
+        const cb = Math.round(c1[2] + (c2[2] - c1[2]) * ct);
+        thermoFill.style.background = `rgb(${cr},${cg},${cb})`;
+
+        // Temperature label
+        const temp = Math.round(356 + p * 108); // 356 to 464
+        thermoTemp.textContent = temp + '°F';
+      }
+    });
+
+    // ---- SECTION 6: Parallax background ----
+    gsap.to('#parallax-bg', {
+      y: -60,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '#portland',
+        start: 'top bottom',
+        end: 'bottom top',
+        scrub: true,
+      }
+    });
+
+    // ---- SECTION 7: Brewing tabs ----
+    const tabs = document.querySelectorAll('.brew-tab');
+    const panels = document.querySelectorAll('.brew-panel');
+    const svgs = document.querySelectorAll('.brew-svg');
+
+    function animateBrewLines(tabName) {
+      const svg = document.getElementById(`svg-${tabName}`);
+      if (!svg) return;
+      const lines = svg.querySelectorAll('.brew-line');
+      lines.forEach((line, i) => {
+        const length = line.getTotalLength ? line.getTotalLength() : 200;
+        line.style.strokeDasharray = length;
+        line.style.strokeDashoffset = length;
+        gsap.to(line, {
+          strokeDashoffset: 0,
+          duration: 0.8,
+          delay: i * 0.08,
+          ease: 'power2.out',
+        });
+      });
+    }
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.tab;
+
+        // Update active tab
+        tabs.forEach(t => {
+          t.classList.remove('active');
+          t.style.color = '';
+        });
+        tab.classList.add('active');
+
+        // Switch panel
+        panels.forEach(p => p.classList.add('hidden'));
+        document.getElementById(`panel-${target}`).classList.remove('hidden');
+
+        // Switch SVG
+        svgs.forEach(s => s.classList.add('hidden'));
+        document.getElementById(`svg-${target}`).classList.remove('hidden');
+
+        // Animate lines
+        animateBrewLines(target);
+      });
+    });
+
+    // Initial animation for pour over
+    setTimeout(() => animateBrewLines('pourover'), 500);
+
+    // Scroll-triggered entrance for brewing section
+    gsap.from('#brewing .max-w-2xl', {
+      y: 40,
+      opacity: 0,
+      duration: 0.8,
+      ease: 'power2.out',
+      scrollTrigger: {
+        trigger: '#brewing',
+        start: 'top 75%',
+        toggleActions: 'play none none reverse',
+      }
+    });
+
+    // ---- SECTION 8: Community entrance ----
+    gsap.from('#community .max-w-\\[1400px\\]', {
+      y: 30,
+      opacity: 0,
+      duration: 0.8,
+      ease: 'power2.out',
+      scrollTrigger: {
+        trigger: '#community',
+        start: 'top 80%',
+        toggleActions: 'play none none reverse',
+      }
+    });
+
+    // ---- SECTION 9: Text scramble effect ----
+    const scrambleEl = document.getElementById('scramble-text');
+    const originalText = scrambleEl.textContent.trim();
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%&';
+    let scrambleTriggered = false;
+
+    function scrambleText() {
+      if (scrambleTriggered) return;
+      scrambleTriggered = true;
+
+      let iteration = 0;
+      const interval = setInterval(() => {
+        scrambleEl.textContent = originalText
+          .split('')
+          .map((char, index) => {
+            if (char === ' ') return ' ';
+            if (index < iteration) return originalText[index];
+            return chars[Math.floor(Math.random() * chars.length)];
+          })
+          .join('');
+
+        if (iteration >= originalText.length) {
+          clearInterval(interval);
+          scrambleEl.textContent = originalText;
+        }
+        iteration += 1;
+      }, 30);
+    }
+
+    ScrollTrigger.create({
+      trigger: '#subscribe',
+      start: 'top 70%',
+      onEnter: scrambleText,
+    });
+
+    // ---- Magnetic buttons ----
+    document.querySelectorAll('.magnetic-btn').forEach(btn => {
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        btn.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px)`;
+      });
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transform = '';
+      });
+    });
+
+    // ---- Smooth scroll for nav links ----
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    // ---- Entrance animations for general elements ----
+    gsap.utils.toArray('section').forEach(section => {
+      const heading = section.querySelector('h2');
+      if (heading && !heading.closest('#roast-pin-wrapper') && heading.id !== 'scramble-text') {
+        gsap.from(heading, {
+          y: 30,
+          opacity: 0,
+          duration: 0.8,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: heading,
+            start: 'top 85%',
+            toggleActions: 'play none none reverse',
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>
