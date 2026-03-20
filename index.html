@@ -87,6 +87,9 @@
     }
 
     /* Horizontal scroll container */
+    .horizontal-wrapper {
+      height: 100vh;
+    }
     .horizontal-track {
       display: flex;
       flex-wrap: nowrap;
@@ -207,14 +210,11 @@
 
     /* Responsive overrides */
     @media (max-width: 768px) {
-      .horizontal-track {
-        width: 100%;
-        flex-direction: column;
+      .horizontal-wrapper {
+        height: 100vh !important;
       }
       .horizontal-panel {
-        width: 100%;
-        height: auto;
-        min-height: 80vh;
+        min-height: 100vh;
       }
       #accordion-container {
         flex-direction: column;
@@ -354,7 +354,7 @@
   <!-- SECTION 2: ORIGIN JOURNEY - Horizontal Scroll -->
   <!-- ============================================ -->
   <section id="origin" class="relative bg-charcoal">
-    <div class="horizontal-wrapper overflow-hidden" id="horizontal-wrapper" style="height: 100vh;">
+    <div class="horizontal-wrapper overflow-hidden" id="horizontal-wrapper">
       <div class="horizontal-track" id="horizontal-track">
         <!-- Panel 1: Farm -->
         <div class="horizontal-panel bg-charcoal">
@@ -438,12 +438,13 @@
         <div class="absolute inset-0 bg-charcoal/60" id="roast-overlay"></div>
 
         <!-- Thermometer - left side -->
-        <div class="absolute left-6 md:left-10 top-1/2 -translate-y-1/2 z-20 hidden md:flex flex-col items-center gap-2" id="thermometer">
-          <span class="text-cream/60 text-xs tracking-wider uppercase" id="thermo-temp">356°F</span>
-          <div class="relative w-3 h-48 rounded-full bg-cream/10 border border-cream/15 overflow-hidden">
-            <div class="absolute bottom-0 left-0 right-0 rounded-full transition-all duration-300" id="thermo-fill" style="height: 20%; background: linear-gradient(to top, #F59E0B, #F59E0B);"></div>
+        <!-- Thermometer: bottom-center on mobile, left-side on desktop -->
+        <div class="absolute z-20 bottom-6 left-1/2 -translate-x-1/2 flex flex-row items-center gap-2 md:flex-col md:left-10 md:top-1/2 md:-translate-y-1/2 md:bottom-auto md:translate-x-0" id="thermometer">
+          <div class="w-4 h-4 md:w-5 md:h-5 rounded-full bg-ember border-2 border-cream/20 md:order-3"></div>
+          <div class="relative h-2 w-32 md:w-3 md:h-48 rounded-full bg-cream/10 border border-cream/15 overflow-hidden md:order-2">
+            <div class="absolute left-0 bottom-0 top-0 md:top-auto md:left-0 md:right-0 rounded-full transition-all duration-300" id="thermo-fill" style="width: 20%; height: 100%; background: linear-gradient(to right, #F59E0B, #F59E0B);"></div>
           </div>
-          <div class="w-5 h-5 rounded-full bg-ember border-2 border-cream/20"></div>
+          <span class="text-cream/60 text-[10px] md:text-xs tracking-wider uppercase md:order-1" id="thermo-temp">356°F</span>
         </div>
 
         <!-- Scroll-controlled text overlays -->
@@ -965,8 +966,8 @@
   <!-- ============================================ -->
   <section id="portland" class="relative min-h-[100dvh] overflow-hidden bg-charcoal">
     <!-- Single background: Roastery interior -->
-    <div class="absolute inset-0" id="parallax-bg">
-      <img src="images/portland-mid.jpg" alt="Modern industrial coffee roastery interior with large windows" class="w-full h-[110%] object-cover object-center" loading="lazy">
+    <div class="absolute inset-0 -top-[10%] -bottom-[10%]" id="parallax-bg">
+      <img src="images/portland-mid.jpg" alt="Modern industrial coffee roastery interior with large windows" class="w-full h-full object-cover object-center" loading="lazy">
       <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/70 to-charcoal/40"></div>
     </div>
 
@@ -1303,7 +1304,7 @@
     heroTl.to('.curtain-right', { xPercent: 100, ease: 'none' }, 0);
 
     // ---- SECTION 2: Horizontal Scroll ----
-    if (window.innerWidth > 768) {
+    {
       const track = document.getElementById('horizontal-track');
       const wrapper = document.getElementById('horizontal-wrapper');
       const panelEls = track.querySelectorAll('.horizontal-panel');
@@ -1323,18 +1324,20 @@
         }
       });
 
-      // Animate the SVG connecting lines
-      gsap.utils.toArray('.origin-line').forEach((line, i) => {
-        gsap.to(line, {
-          strokeDashoffset: 0,
-          scrollTrigger: {
-            trigger: wrapper,
-            start: () => 'top+=' + (i * window.innerWidth * 0.8) + ' top',
-            end: () => 'top+=' + ((i + 1) * window.innerWidth * 0.5) + ' top',
-            scrub: 1,
-          }
+      // Animate the SVG connecting lines (desktop only)
+      if (window.innerWidth > 768) {
+        gsap.utils.toArray('.origin-line').forEach((line, i) => {
+          gsap.to(line, {
+            strokeDashoffset: 0,
+            scrollTrigger: {
+              trigger: wrapper,
+              start: () => 'top+=' + (i * window.innerWidth * 0.8) + ' top',
+              end: () => 'top+=' + ((i + 1) * window.innerWidth * 0.5) + ' top',
+              scrub: 1,
+            }
+          });
         });
-      });
+      }
     }
 
     // ---- SECTION 3: Philosophy floating stats ----
@@ -1425,9 +1428,15 @@
         const a = 0.1 + p * 0.15;
         roastOverlay.style.backgroundColor = `rgba(${r},${g},${b},${a})`;
 
-        // Thermometer: fill height + color + temperature label
+        // Thermometer: fill height (desktop) or width (mobile) + color + temperature label
         const fillPct = 20 + p * 75; // 20% to 95%
-        thermoFill.style.height = fillPct + '%';
+        if (window.innerWidth <= 768) {
+          thermoFill.style.width = fillPct + '%';
+          thermoFill.style.height = '100%';
+        } else {
+          thermoFill.style.height = fillPct + '%';
+          thermoFill.style.width = '100%';
+        }
 
         // Gradient color shifts: amber -> orange -> red
         const colors = [
@@ -1442,6 +1451,7 @@
         const cg = Math.round(c1[1] + (c2[1] - c1[1]) * ct);
         const cb = Math.round(c1[2] + (c2[2] - c1[2]) * ct);
         thermoFill.style.background = `rgb(${cr},${cg},${cb})`;
+        thermoFill.style.borderRadius = 'inherit';
 
         // Temperature label
         const temp = Math.round(356 + p * 108); // 356 to 464
