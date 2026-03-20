@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ember Roasters - Premium Coffee Roastery Portland Oregon</title>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;700;800&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Raleway', sans-serif;
+      color: #555;
+      font-size: 14px;
+      line-height: 1.7;
+      background: #fff;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+
+    /* ── TOP BAR ── */
+    .top-bar {
+      background: #1a1a1a;
+      color: #aaa;
+      font-size: 12px;
+      padding: 6px 0;
+      border-bottom: 2px solid #c0392b;
+    }
+    .top-bar .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .top-bar a { color: #e74c3c; text-decoration: none; }
+    .top-bar .social-top a {
+      color: #888;
+      margin-left: 10px;
+      font-size: 13px;
+    }
+    .top-bar .social-top a:hover { color: #e74c3c; }
+
+    /* ── HEADER ── */
+    .site-header {
+      background: #fff;
+      padding: 12px 0;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+    }
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo-area h1 {
+      font-family: 'Merriweather', serif;
+      font-size: 28px;
+      color: #2c3e50;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+    .logo-area h1 span { color: #e74c3c; }
+    .logo-area p {
+      font-size: 11px;
+      color: #aaa;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-weight: 300;
+    }
+    .header-right {
+      display: flex;
+      gap: 25px;
+      align-items: center;
+    }
+    .header-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #777;
+    }
+    .header-info i {
+      font-size: 22px;
+      color: #e74c3c;
+    }
+    .header-info strong {
+      display: block;
+      color: #2c3e50;
+      font-size: 13px;
+    }
+    .header-cta {
+      background: linear-gradient(135deg, #e74c3c, #c0392b);
+      color: white;
+      padding: 10px 22px;
+      text-decoration: none;
+      border-radius: 3px;
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      box-shadow: 0 3px 10px rgba(231,76,60,0.3);
+    }
+
+    /* ── NAV ── */
+    .main-nav {
+      background: #2c3e50;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+    .main-nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+    }
+    .main-nav a {
+      display: block;
+      color: #ecf0f1;
+      text-decoration: none;
+      padding: 14px 20px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all 0.3s;
+      border-bottom: 3px solid transparent;
+    }
+    .main-nav a:hover {
+      color: #e74c3c;
+      border-bottom-color: #e74c3c;
+      background: rgba(255,255,255,0.05);
+    }
+
+    /* ── HERO SLIDER ── */
+    .hero-slider {
+      position: relative;
+      height: 520px;
+      overflow: hidden;
+    }
+    .hero-slider img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(44,62,80,0.85), rgba(231,76,60,0.6));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .hero-content h2 {
+      font-family: 'Merriweather', serif;
+      font-size: 44px;
+      color: #fff;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 6px;
+      text-shadow: 2px 4px 15px rgba(0,0,0,0.4);
+    }
+    .hero-content .subtitle {
+      font-size: 16px;
+      color: rgba(255,255,255,0.8);
+      font-weight: 300;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 25px;
+    }
+    .hero-content p {
+      font-size: 15px;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 30px;
+      max-width: 550px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+    }
+    .btn-hero {
+      display: inline-block;
+      padding: 13px 35px;
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      text-decoration: none;
+      border-radius: 3px;
+      transition: all 0.3s;
+    }
+    .btn-hero-primary {
+      background: #e74c3c;
+      color: white;
+      box-shadow: 0 4px 15px rgba(231,76,60,0.4);
+    }
+    .btn-hero-outline {
+      background: transparent;
+      color: white;
+      border: 2px solid rgba(255,255,255,0.5);
+    }
+    .slider-dots {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+    }
+    .slider-dots span {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.4);
+      cursor: pointer;
+    }
+    .slider-dots span.active { background: #e74c3c; }
+
+    /* ── FEATURES STRIP ── */
+    .features-strip {
+      background: #2c3e50;
+      padding: 0;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .feature-item {
+      padding: 25px 20px;
+      text-align: center;
+      color: white;
+      border-right: 1px solid rgba(255,255,255,0.1);
+      transition: background 0.3s;
+    }
+    .feature-item:last-child { border-right: none; }
+    .feature-item:hover { background: rgba(231,76,60,0.15); }
+    .feature-item i {
+      font-size: 28px;
+      color: #e74c3c;
+      margin-bottom: 8px;
+    }
+    .feature-item h4 {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+    .feature-item p {
+      font-size: 11px;
+      color: #95a5a6;
+    }
+
+    /* ── SECTION COMMON ── */
+    .section-header {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+    .section-header .label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: #e74c3c;
+      margin-bottom: 8px;
+    }
+    .section-header h2 {
+      font-family: 'Merriweather', serif;
+      font-size: 32px;
+      color: #2c3e50;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .section-header p {
+      color: #999;
+      font-size: 14px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .section-header .divider {
+      width: 60px;
+      height: 3px;
+      background: #e74c3c;
+      margin: 15px auto 0;
+    }
+
+    /* ── ABOUT ── */
+    .about-section {
+      padding: 70px 0;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+    .about-img-wrapper {
+      position: relative;
+    }
+    .about-img-wrapper img {
+      width: 100%;
+      border-radius: 4px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    }
+    .about-img-wrapper .exp-badge {
+      position: absolute;
+      bottom: -15px;
+      right: -15px;
+      width: 100px;
+      height: 100px;
+      background: linear-gradient(135deg, #e74c3c, #c0392b);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      box-shadow: 0 5px 20px rgba(231,76,60,0.4);
+    }
+    .exp-badge .num {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .exp-badge .text {
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .about-text h3 {
+      font-family: 'Merriweather', serif;
+      font-size: 24px;
+      color: #2c3e50;
+      margin-bottom: 15px;
+    }
+    .about-text p {
+      margin-bottom: 15px;
+      color: #777;
+    }
+    .about-list {
+      list-style: none;
+      margin: 15px 0 20px;
+    }
+    .about-list li {
+      padding: 5px 0;
+      color: #555;
+      font-size: 13px;
+    }
+    .about-list li i {
+      color: #e74c3c;
+      margin-right: 8px;
+      width: 16px;
+    }
+    .btn-secondary {
+      display: inline-block;
+      background: #2c3e50;
+      color: white;
+      padding: 10px 28px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-radius: 3px;
+    }
+
+    /* ── COUNTER SECTION ── */
+    .counter-section {
+      background: url('images/origin-roast.jpg') center/cover fixed;
+      position: relative;
+      padding: 60px 0;
+    }
+    .counter-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(44,62,80,0.9), rgba(231,76,60,0.7));
+    }
+    .counter-section .container { position: relative; z-index: 1; }
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+      text-align: center;
+    }
+    .counter-item i {
+      font-size: 32px;
+      color: #e74c3c;
+      margin-bottom: 10px;
+    }
+    .counter-item .count {
+      font-size: 42px;
+      font-weight: 800;
+      color: white;
+      font-family: 'Merriweather', serif;
+    }
+    .counter-item .count-label {
+      font-size: 12px;
+      color: rgba(255,255,255,0.6);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-top: 5px;
+    }
+
+    /* ── JOURNEY / PROCESS ── */
+    .process-section {
+      padding: 70px 0;
+      background: #f8f9fa;
+    }
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+    .process-step {
+      text-align: center;
+      padding: 30px 20px;
+      position: relative;
+      transition: all 0.3s;
+    }
+    .process-step:hover {
+      background: #fff;
+      box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+    }
+    .process-step::after {
+      content: '';
+      position: absolute;
+      top: 45px;
+      right: 0;
+      width: 40px;
+      height: 2px;
+      background: #ddd;
+    }
+    .process-step:last-child::after { display: none; }
+    .process-step .step-icon {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #e74c3c, #c0392b);
+      color: white;
+      font-size: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 15px;
+      box-shadow: 0 5px 15px rgba(231,76,60,0.3);
+    }
+    .process-step h4 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #2c3e50;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .process-step p {
+      font-size: 12px;
+      color: #999;
+    }
+
+    /* ── COFFEE PRODUCTS ── */
+    .products-section {
+      padding: 70px 0;
+    }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+    .product-card {
+      background: #fff;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 3px 20px rgba(0,0,0,0.08);
+      transition: all 0.3s;
+    }
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+    .product-card-top {
+      background: #f8f9fa;
+      padding: 25px 20px 15px;
+      text-align: center;
+      border-bottom: 1px solid #eee;
+    }
+    .product-card-top .origin-flag {
+      display: inline-block;
+      background: #e74c3c;
+      color: white;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 2px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+    .product-card-top h4 {
+      font-family: 'Merriweather', serif;
+      font-size: 18px;
+      color: #2c3e50;
+    }
+    .product-card-body {
+      padding: 20px;
+    }
+    .product-card-body p {
+      font-size: 13px;
+      color: #888;
+      margin-bottom: 12px;
+    }
+    .product-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid #f0f0f0;
+    }
+    .product-meta .roast {
+      font-size: 11px;
+      color: #aaa;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .product-meta .price {
+      font-size: 22px;
+      font-weight: 800;
+      color: #e74c3c;
+    }
+    .btn-add-cart {
+      display: block;
+      text-align: center;
+      background: #2c3e50;
+      color: white;
+      padding: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+    .btn-add-cart:hover { background: #e74c3c; }
+
+    /* ── BREWING ── */
+    .brewing-section {
+      padding: 70px 0;
+      background: #1a1a1a;
+      color: #fff;
+    }
+    .brewing-section .section-header h2 { color: #fff; }
+    .brewing-section .section-header p { color: #666; }
+    .brewing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+    .brewing-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 4px;
+      padding: 30px;
+      text-align: center;
+      transition: all 0.3s;
+    }
+    .brewing-card:hover {
+      background: rgba(255,255,255,0.08);
+      transform: translateY(-3px);
+    }
+    .brewing-card i {
+      font-size: 40px;
+      color: #e74c3c;
+      margin-bottom: 15px;
+    }
+    .brewing-card h4 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .brewing-card p {
+      font-size: 12px;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    /* ── CTA BANNER ── */
+    .cta-banner {
+      background: linear-gradient(135deg, #e74c3c, #c0392b);
+      padding: 50px 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-banner::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -10%;
+      width: 200px;
+      height: 200px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 50%;
+    }
+    .cta-banner::after {
+      content: '';
+      position: absolute;
+      bottom: -30%;
+      right: -5%;
+      width: 300px;
+      height: 300px;
+      background: rgba(255,255,255,0.03);
+      border-radius: 50%;
+    }
+    .cta-banner .container { position: relative; z-index: 1; }
+    .cta-banner h2 {
+      font-family: 'Merriweather', serif;
+      font-size: 30px;
+      color: white;
+      margin-bottom: 8px;
+    }
+    .cta-banner p {
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 22px;
+      font-size: 15px;
+    }
+    .btn-cta-white {
+      display: inline-block;
+      background: white;
+      color: #e74c3c;
+      padding: 12px 35px;
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      text-decoration: none;
+      border-radius: 3px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials-section {
+      padding: 70px 0;
+      background: #f8f9fa;
+    }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+    .testimonial-card {
+      background: #fff;
+      border-radius: 4px;
+      padding: 30px;
+      box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+      position: relative;
+    }
+    .testimonial-card::before {
+      content: '\201C';
+      font-family: 'Merriweather', serif;
+      font-size: 80px;
+      color: #f0f0f0;
+      position: absolute;
+      top: 10px;
+      left: 20px;
+      line-height: 1;
+    }
+    .testimonial-card .stars {
+      color: #f39c12;
+      font-size: 13px;
+      margin-bottom: 12px;
+      position: relative;
+    }
+    .testimonial-card p {
+      font-size: 13px;
+      color: #777;
+      font-style: italic;
+      margin-bottom: 15px;
+      line-height: 1.6;
+      position: relative;
+    }
+    .testimonial-card .author-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .testimonial-card .author-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #e74c3c, #c0392b);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .testimonial-card .author-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #2c3e50;
+    }
+    .testimonial-card .author-role {
+      font-size: 11px;
+      color: #aaa;
+    }
+
+    /* ── INSTAGRAM FEED ── */
+    .instagram-section {
+      padding: 50px 0 0;
+    }
+    .instagram-section .section-header { margin-bottom: 30px; }
+    .instagram-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 4px;
+    }
+    .instagram-item {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 1;
+    }
+    .instagram-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+    .instagram-item:hover img { transform: scale(1.1); }
+    .instagram-item .ig-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(231,76,60,0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .instagram-item:hover .ig-overlay { opacity: 1; }
+    .instagram-item .ig-overlay i {
+      color: white;
+      font-size: 22px;
+    }
+
+    /* ── VISIT / LOCATION ── */
+    .visit-section {
+      padding: 70px 0;
+    }
+    .visit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+    .visit-img img {
+      width: 100%;
+      border-radius: 4px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    .visit-info h3 {
+      font-family: 'Merriweather', serif;
+      font-size: 24px;
+      color: #2c3e50;
+      margin-bottom: 20px;
+    }
+    .visit-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .visit-detail:last-of-type { border-bottom: none; }
+    .visit-detail .icon-box {
+      width: 45px;
+      height: 45px;
+      background: linear-gradient(135deg, #e74c3c, #c0392b);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .visit-detail strong {
+      display: block;
+      font-size: 13px;
+      color: #2c3e50;
+      margin-bottom: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .visit-detail span {
+      font-size: 13px;
+      color: #888;
+    }
+
+    /* ── NEWSLETTER ── */
+    .newsletter-section {
+      background: url('images/portland-bg.jpg') center/cover fixed;
+      position: relative;
+      padding: 70px 0;
+    }
+    .newsletter-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(44,62,80,0.92), rgba(231,76,60,0.7));
+    }
+    .newsletter-section .container { position: relative; z-index: 1; text-align: center; }
+    .newsletter-section h2 {
+      font-family: 'Merriweather', serif;
+      font-size: 28px;
+      color: white;
+      margin-bottom: 8px;
+    }
+    .newsletter-section p {
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 25px;
+    }
+    .newsletter-form {
+      display: inline-flex;
+      gap: 0;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    }
+    .newsletter-form input {
+      padding: 14px 20px;
+      border: none;
+      font-size: 13px;
+      font-family: 'Raleway', sans-serif;
+      width: 320px;
+      border-radius: 3px 0 0 3px;
+    }
+    .newsletter-form button {
+      padding: 14px 30px;
+      background: #e74c3c;
+      color: white;
+      border: none;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+      border-radius: 0 3px 3px 0;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-family: 'Raleway', sans-serif;
+    }
+
+    /* ── FOOTER ── */
+    .site-footer {
+      background: #1a1a1a;
+      color: #666;
+      padding: 50px 0 0;
+      font-size: 13px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 30px;
+      padding-bottom: 35px;
+      border-bottom: 1px solid #2a2a2a;
+    }
+    .footer-col h4 {
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #e74c3c;
+      display: inline-block;
+    }
+    .footer-col p { color: #666; margin-bottom: 15px; }
+    .footer-col a {
+      display: block;
+      color: #888;
+      text-decoration: none;
+      margin-bottom: 8px;
+      font-size: 12px;
+      transition: color 0.3s;
+    }
+    .footer-col a:hover { color: #e74c3c; padding-left: 5px; }
+    .footer-social {
+      margin-top: 15px;
+      display: flex;
+      gap: 8px;
+    }
+    .footer-social a {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      background: #2a2a2a;
+      color: #888;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      margin-bottom: 0;
+    }
+    .footer-social a:hover {
+      background: #e74c3c;
+      color: white;
+      padding-left: 0;
+    }
+    .footer-bottom {
+      padding: 20px 0;
+      text-align: center;
+      font-size: 11px;
+      color: #555;
+    }
+    .footer-bottom a { color: #888; display: inline; margin: 0; }
+
+    /* ── BACK TO TOP ── */
+    .back-to-top {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      width: 42px;
+      height: 42px;
+      background: #e74c3c;
+      color: white;
+      border: none;
+      border-radius: 3px;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: 0 3px 12px rgba(231,76,60,0.4);
+      z-index: 999;
+      transition: background 0.3s;
+    }
+    .back-to-top:hover { background: #c0392b; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .main-nav ul { flex-wrap: wrap; justify-content: center; }
+      .main-nav a { padding: 10px 12px; font-size: 11px; }
+      .hero-slider { height: 320px; }
+      .hero-content h2 { font-size: 26px; }
+      .hero-buttons { flex-direction: column; align-items: center; }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-grid { grid-template-columns: 1fr; }
+      .counter-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+      .process-grid { grid-template-columns: repeat(2, 1fr); }
+      .process-step::after { display: none; }
+      .products-grid { grid-template-columns: 1fr; }
+      .brewing-grid { grid-template-columns: 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .instagram-grid { grid-template-columns: repeat(3, 1fr); }
+      .visit-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .header-inner { flex-direction: column; gap: 12px; text-align: center; }
+      .header-right { flex-direction: column; }
+      .top-bar .container { flex-direction: column; text-align: center; gap: 5px; }
+      .newsletter-form { flex-direction: column; }
+      .newsletter-form input { width: 100%; border-radius: 3px; }
+      .newsletter-form button { border-radius: 3px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="container">
+      <div>
+        <i class="fas fa-map-marker-alt"></i> 742 SE Hawthorne Blvd, Portland, OR 97214 &nbsp;&bull;&nbsp;
+        <i class="fas fa-phone"></i> <a href="tel:+15038472918">(503) 847-2918</a> &nbsp;&bull;&nbsp;
+        <i class="fas fa-envelope"></i> <a href="mailto:hello@emberroasters.com">hello@emberroasters.com</a>
+      </div>
+      <div class="social-top">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-pinterest-p"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo-area">
+        <h1>Ember <span>Roasters</span></h1>
+        <p>Portland Coffee Roastery</p>
+      </div>
+      <div class="header-right">
+        <div class="header-info">
+          <i class="fas fa-clock"></i>
+          <div>
+            <strong>Opening Hours</strong>
+            Mon - Sat: 7AM - 6PM
+          </div>
+        </div>
+        <div class="header-info">
+          <i class="fas fa-phone-alt"></i>
+          <div>
+            <strong>Call Us Now</strong>
+            (503) 847-2918
+          </div>
+        </div>
+        <a href="#visit" class="header-cta">Order Now</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAV -->
+  <nav class="main-nav">
+    <div class="container">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#process">Our Process</a></li>
+        <li><a href="#products">Shop</a></li>
+        <li><a href="#brewing">Brewing Tips</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#visit">Location</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO SLIDER -->
+  <section class="hero-slider" id="home">
+    <img src="images/hero.jpg" alt="Ember Roasters coffee roastery">
+    <div class="hero-overlay">
+      <div class="hero-content">
+        <div class="subtitle">Specialty Coffee Since 2019</div>
+        <h2>Craft Roasted Coffee<br>Delivered to Your Door</h2>
+        <p>Experience the finest single-origin beans, small-batch roasted in Portland and shipped fresh to coffee lovers nationwide.</p>
+        <div class="hero-buttons">
+          <a href="#products" class="btn-hero btn-hero-primary">Shop Coffee</a>
+          <a href="#about" class="btn-hero btn-hero-outline">Our Story</a>
+        </div>
+      </div>
+    </div>
+    <!-- Fake slider dots (static, not functional) -->
+    <div class="slider-dots">
+      <span class="active"></span>
+      <span></span>
+      <span></span>
+    </div>
+  </section>
+
+  <!-- FEATURES STRIP -->
+  <div class="features-strip">
+    <div class="container">
+      <div class="features-grid">
+        <div class="feature-item">
+          <i class="fas fa-seedling"></i>
+          <h4>100% Organic</h4>
+          <p>Certified organic beans</p>
+        </div>
+        <div class="feature-item">
+          <i class="fas fa-shipping-fast"></i>
+          <h4>Free Shipping</h4>
+          <p>On orders over $50</p>
+        </div>
+        <div class="feature-item">
+          <i class="fas fa-fire-alt"></i>
+          <h4>Fresh Roasted</h4>
+          <p>Roasted to order daily</p>
+        </div>
+        <div class="feature-item">
+          <i class="fas fa-undo"></i>
+          <h4>Easy Returns</h4>
+          <p>30-day money back</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="about-section" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-img-wrapper">
+          <img src="images/philosophy.jpg" alt="Ember Roasters roastery">
+          <div class="exp-badge">
+            <span class="num">7+</span>
+            <span class="text">Years of<br>Experience</span>
+          </div>
+        </div>
+        <div class="about-text">
+          <div class="section-header" style="text-align: left; margin-bottom: 20px;">
+            <span class="label">Who We Are</span>
+            <h2 style="font-size: 26px;">Portland's Finest Small-Batch Coffee Roastery</h2>
+          </div>
+          <p>Ember Roasters was born from a simple belief: coffee should taste like where it comes from. We source single-origin beans from small farms across Ethiopia, Colombia, Guatemala, and beyond.</p>
+          <p>Every bag we sell represents a direct relationship with a farmer, a carefully developed roast profile, and our commitment to quality over quantity.</p>
+          <ul class="about-list">
+            <li><i class="fas fa-check-circle"></i> Direct trade partnerships with 12+ farms</li>
+            <li><i class="fas fa-check-circle"></i> Small-batch roasted for peak flavor</li>
+            <li><i class="fas fa-check-circle"></i> Shipped within 24 hours of roasting</li>
+            <li><i class="fas fa-check-circle"></i> Sustainable and eco-friendly packaging</li>
+          </ul>
+          <a href="#products" class="btn-secondary">Explore Our Coffees</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COUNTERS -->
+  <section class="counter-section">
+    <div class="container">
+      <div class="counter-grid">
+        <div class="counter-item">
+          <i class="fas fa-coffee"></i>
+          <div class="count">12,500+</div>
+          <div class="count-label">Bags Roasted</div>
+        </div>
+        <div class="counter-item">
+          <i class="fas fa-users"></i>
+          <div class="count">3,200+</div>
+          <div class="count-label">Happy Customers</div>
+        </div>
+        <div class="counter-item">
+          <i class="fas fa-globe-americas"></i>
+          <div class="count">15</div>
+          <div class="count-label">Origin Countries</div>
+        </div>
+        <div class="counter-item">
+          <i class="fas fa-award"></i>
+          <div class="count">8</div>
+          <div class="count-label">Awards Won</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS / JOURNEY -->
+  <section class="process-section" id="process">
+    <div class="container">
+      <div class="section-header">
+        <span class="label">Our Process</span>
+        <h2>From Farm to Cup</h2>
+        <p>Every bean takes a carefully curated journey before reaching your morning ritual.</p>
+        <div class="divider"></div>
+      </div>
+      <div class="process-grid">
+        <div class="process-step">
+          <div class="step-icon"><i class="fas fa-leaf"></i></div>
+          <h4>Sourcing</h4>
+          <p>We partner with smallholder farmers who grow coffee at elevation using sustainable practices.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-icon"><i class="fas fa-ship"></i></div>
+          <h4>Importing</h4>
+          <p>Green beans are carefully graded and shipped in climate-controlled containers to Portland.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-icon"><i class="fas fa-fire"></i></div>
+          <h4>Roasting</h4>
+          <p>Each origin gets its own roast profile, developed through extensive cupping sessions.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-icon"><i class="fas fa-mug-hot"></i></div>
+          <h4>Brewing</h4>
+          <p>The final step is yours. The right brew method unlocks every flavor note in your cup.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COFFEE PRODUCTS -->
+  <section class="products-section" id="products">
+    <div class="container">
+      <div class="section-header">
+        <span class="label">Our Selection</span>
+        <h2>Current Roasts</h2>
+        <p>Freshly roasted single-origin coffees and signature blends, ready to ship.</p>
+        <div class="divider"></div>
+      </div>
+      <div class="products-grid">
+        <div class="product-card">
+          <div class="product-card-top">
+            <span class="origin-flag">Ethiopia</span>
+            <h4>Yirgacheffe Natural</h4>
+          </div>
+          <div class="product-card-body">
+            <p>Blueberry, jasmine, dark chocolate. A showstopper natural process from the birthplace of coffee.</p>
+            <div class="product-meta">
+              <span class="roast">Light Roast</span>
+              <span class="price">$22</span>
+            </div>
+          </div>
+          <a href="#" class="btn-add-cart"><i class="fas fa-shopping-cart"></i> Add to Cart</a>
+        </div>
+        <div class="product-card">
+          <div class="product-card-top">
+            <span class="origin-flag">Colombia</span>
+            <h4>Huila Supremo</h4>
+          </div>
+          <div class="product-card-body">
+            <p>Caramel, red apple, toasted almond. A versatile crowd-pleaser with silky body.</p>
+            <div class="product-meta">
+              <span class="roast">Medium Roast</span>
+              <span class="price">$19</span>
+            </div>
+          </div>
+          <a href="#" class="btn-add-cart"><i class="fas fa-shopping-cart"></i> Add to Cart</a>
+        </div>
+        <div class="product-card">
+          <div class="product-card-top">
+            <span class="origin-flag">Guatemala</span>
+            <h4>Antigua Pastoral</h4>
+          </div>
+          <div class="product-card-body">
+            <p>Cocoa, brown sugar, orange zest. Volcanic soil complexity with a smooth, lingering finish.</p>
+            <div class="product-meta">
+              <span class="roast">Dark Roast</span>
+              <span class="price">$20</span>
+            </div>
+          </div>
+          <a href="#" class="btn-add-cart"><i class="fas fa-shopping-cart"></i> Add to Cart</a>
+        </div>
+        <div class="product-card">
+          <div class="product-card-top">
+            <span class="origin-flag">Ethiopia</span>
+            <h4>Sidamo Washed</h4>
+          </div>
+          <div class="product-card-body">
+            <p>Lemon, black tea, honey. Clean and elegant with a citrus-forward brightness.</p>
+            <div class="product-meta">
+              <span class="roast">Light Roast</span>
+              <span class="price">$21</span>
+            </div>
+          </div>
+          <a href="#" class="btn-add-cart"><i class="fas fa-shopping-cart"></i> Add to Cart</a>
+        </div>
+        <div class="product-card">
+          <div class="product-card-top">
+            <span class="origin-flag">House Blend</span>
+            <h4>Hawthorne Blend</h4>
+          </div>
+          <div class="product-card-body">
+            <p>Chocolate, hazelnut, stone fruit. Our signature blend, designed for everyday drinking.</p>
+            <div class="product-meta">
+              <span class="roast">Medium Roast</span>
+              <span class="price">$17</span>
+            </div>
+          </div>
+          <a href="#" class="btn-add-cart"><i class="fas fa-shopping-cart"></i> Add to Cart</a>
+        </div>
+        <div class="product-card">
+          <div class="product-card-top">
+            <span class="origin-flag">Indonesia</span>
+            <h4>Sumatra Mandheling</h4>
+          </div>
+          <div class="product-card-body">
+            <p>Earthy, cedar, dark chocolate. Full-bodied and bold, a classic for those who like depth.</p>
+            <div class="product-meta">
+              <span class="roast">Dark Roast</span>
+              <span class="price">$20</span>
+            </div>
+          </div>
+          <a href="#" class="btn-add-cart"><i class="fas fa-shopping-cart"></i> Add to Cart</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BREWING GUIDES -->
+  <section class="brewing-section" id="brewing">
+    <div class="container">
+      <div class="section-header">
+        <span class="label" style="color: #e74c3c;">Brew Like a Pro</span>
+        <h2>Brewing Guides</h2>
+        <p style="color: #555;">Get the most from every cup with our recommended brew methods.</p>
+        <div class="divider"></div>
+      </div>
+      <div class="brewing-grid">
+        <div class="brewing-card">
+          <i class="fas fa-flask"></i>
+          <h4>Pour Over</h4>
+          <p>Medium-fine grind. 1:16 ratio. 205&deg;F water. 3-4 minute total brew time. Bloom for 30 seconds first.</p>
+        </div>
+        <div class="brewing-card">
+          <i class="fas fa-compress-alt"></i>
+          <h4>French Press</h4>
+          <p>Coarse grind. 1:15 ratio. 200&deg;F water. Steep 4 minutes, then plunge slowly. Don't let it sit.</p>
+        </div>
+        <div class="brewing-card">
+          <i class="fas fa-tachometer-alt"></i>
+          <h4>Espresso</h4>
+          <p>Fine grind. 1:2 ratio. 18g in, 36g out. 25-30 second extraction. Adjust grind to dial in.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="cta-banner">
+    <div class="container">
+      <h2>Ready to Taste the Difference?</h2>
+      <p>Join 3,200+ coffee lovers who trust Ember Roasters for their daily ritual.</p>
+      <a href="#products" class="btn-cta-white">Shop Now</a>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials-section" id="reviews">
+    <div class="container">
+      <div class="section-header">
+        <span class="label">Testimonials</span>
+        <h2>What Our Customers Say</h2>
+        <p>Don't just take our word for it. Hear from our community.</p>
+        <div class="divider"></div>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <p>"Best coffee in Portland, hands down. The Yirgacheffe Natural is unreal. I've tried everything on Hawthorne and nothing comes close."</p>
+          <div class="author-info">
+            <div class="author-avatar">MT</div>
+            <div>
+              <div class="author-name">Marcus T.</div>
+              <div class="author-role">Verified Buyer</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <p>"I order the subscription and it's consistently excellent. The roast dates are always fresh and the variety keeps things interesting."</p>
+          <div class="author-info">
+            <div class="author-avatar">JL</div>
+            <div>
+              <div class="author-name">Jenny L.</div>
+              <div class="author-role">Verified Buyer</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <p>"Finally a roastery that doesn't over-roast everything. You can actually taste the origin. The Huila Supremo is my daily driver now."</p>
+          <div class="author-info">
+            <div class="author-avatar">DR</div>
+            <div>
+              <div class="author-name">David R.</div>
+              <div class="author-role">Verified Buyer</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTAGRAM FEED -->
+  <section class="instagram-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="label"><i class="fab fa-instagram"></i> Follow Us</span>
+        <h2>@EmberRoasters</h2>
+      </div>
+    </div>
+    <div class="instagram-grid">
+      <div class="instagram-item">
+        <img src="images/origin-farm.jpg" alt="Instagram post">
+        <div class="ig-overlay"><i class="fab fa-instagram"></i></div>
+      </div>
+      <div class="instagram-item">
+        <img src="images/origin-roast.jpg" alt="Instagram post">
+        <div class="ig-overlay"><i class="fab fa-instagram"></i></div>
+      </div>
+      <div class="instagram-item">
+        <img src="images/origin-brew.jpg" alt="Instagram post">
+        <div class="ig-overlay"><i class="fab fa-instagram"></i></div>
+      </div>
+      <div class="instagram-item">
+        <img src="images/philosophy.jpg" alt="Instagram post">
+        <div class="ig-overlay"><i class="fab fa-instagram"></i></div>
+      </div>
+      <div class="instagram-item">
+        <img src="images/origin-import.jpg" alt="Instagram post">
+        <div class="ig-overlay"><i class="fab fa-instagram"></i></div>
+      </div>
+      <div class="instagram-item">
+        <img src="images/portland-mid.jpg" alt="Instagram post">
+        <div class="ig-overlay"><i class="fab fa-instagram"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT / LOCATION -->
+  <section class="visit-section" id="visit">
+    <div class="container">
+      <div class="section-header">
+        <span class="label">Find Us</span>
+        <h2>Visit Our Roastery</h2>
+        <p>Come experience the aromas and watch the roasting process firsthand.</p>
+        <div class="divider"></div>
+      </div>
+      <div class="visit-grid">
+        <div class="visit-img">
+          <img src="images/portland-mid.jpg" alt="Portland Hawthorne neighborhood">
+        </div>
+        <div class="visit-info" id="contact">
+          <h3>Get In Touch</h3>
+          <div class="visit-detail">
+            <div class="icon-box"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <strong>Our Address</strong>
+              <span>742 SE Hawthorne Blvd, Portland, OR 97214</span>
+            </div>
+          </div>
+          <div class="visit-detail">
+            <div class="icon-box"><i class="fas fa-phone-alt"></i></div>
+            <div>
+              <strong>Call Us</strong>
+              <span>(503) 847-2918</span>
+            </div>
+          </div>
+          <div class="visit-detail">
+            <div class="icon-box"><i class="fas fa-envelope"></i></div>
+            <div>
+              <strong>Email Us</strong>
+              <span>hello@emberroasters.com</span>
+            </div>
+          </div>
+          <div class="visit-detail">
+            <div class="icon-box"><i class="fas fa-clock"></i></div>
+            <div>
+              <strong>Working Hours</strong>
+              <span>Mon - Sat: 7:00 AM - 6:00 PM<br>Sunday: 8:00 AM - 4:00 PM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter-section">
+    <div class="container">
+      <h2>Subscribe to Our Newsletter</h2>
+      <p>Get notified about new roasts, brewing tips, and exclusive discounts. No spam, ever.</p>
+      <form class="newsletter-form" onsubmit="return false;">
+        <input type="email" placeholder="Enter your email address...">
+        <button type="submit">Subscribe Now</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>About Ember Roasters</h4>
+          <p>We are a small-batch specialty coffee roastery based in Portland, Oregon. We source the finest single-origin beans from around the world and roast them with care to bring out their unique character.</p>
+          <div class="footer-social">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-pinterest-p"></i></a>
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <a href="#about">About Us</a>
+          <a href="#process">Our Process</a>
+          <a href="#products">Shop Coffee</a>
+          <a href="#brewing">Brewing Guides</a>
+          <a href="#reviews">Customer Reviews</a>
+          <a href="#visit">Visit Us</a>
+        </div>
+        <div class="footer-col">
+          <h4>Customer Care</h4>
+          <a href="#">FAQ</a>
+          <a href="#">Shipping Info</a>
+          <a href="#">Returns & Refunds</a>
+          <a href="#">Wholesale</a>
+          <a href="#">Gift Cards</a>
+          <a href="#">Track Your Order</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Info</h4>
+          <p><i class="fas fa-map-marker-alt" style="color: #e74c3c; margin-right: 5px;"></i> 742 SE Hawthorne Blvd<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Portland, OR 97214</p>
+          <p><i class="fas fa-phone-alt" style="color: #e74c3c; margin-right: 5px;"></i> (503) 847-2918</p>
+          <p><i class="fas fa-envelope" style="color: #e74c3c; margin-right: 5px;"></i> hello@emberroasters.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2025 Ember Roasters. All Rights Reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a> | <a href="#">Sitemap</a> | Designed by CoffeeThemes
+      </div>
+    </div>
+  </footer>
+
+  <!-- BACK TO TOP -->
+  <button class="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to Top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+</body>
+</html>
